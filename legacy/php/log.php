@@ -241,72 +241,106 @@ if (!isset($_SESSION['userObject'])) {
 
 /* Calcul ressources */
 
-do {
-//recherche des mesures des zones de la carte pour calcul ressources
+$empreinteZones = function () use ($maconnexion): string {
+    return implode('-', mysql_fetch_assoc(mysql_query("SELECT COUNT(*) AS nombre,
+        COALESCE(SUM(CRC32(CONCAT_WS('|', ch_geo_id, ch_geo_pay_id, ch_geo_type, ch_geo_mesure, ch_geo_geometries))), 0) AS somme
+        FROM geometries", $maconnexion)));
+};
+$empreintePays = function () use ($maconnexion): string {
+    return implode('-', mysql_fetch_assoc(mysql_query("SELECT COUNT(*) AS nombre,
+        COALESCE(SUM(CRC32(CONCAT_WS('|', ch_pay_id, ch_pay_budget_carte, ch_pay_industrie_carte, ch_pay_commerce_carte,
+            ch_pay_agriculture_carte, ch_pay_tourisme_carte, ch_pay_recherche_carte, ch_pay_environnement_carte,
+            ch_pay_education_carte, ch_pay_population_carte, ch_pay_emploi_carte))), 0) AS somme
+        FROM pays", $maconnexion)));
+};
 
-    $query_geometries = sprintf("SELECT SUM(ch_geo_mesure) as mesure, ch_geo_type FROM geometries WHERE ch_geo_pay_id = %s AND ch_geo_type != 'maritime' AND ch_geo_type != 'region' GROUP BY ch_geo_type ORDER BY ch_geo_geometries",
-        escape_sql($row_pays['ch_pay_id'], "int"));
-    $geometries = mysql_query($query_geometries, $maconnexion);
+$zonesActuelles = $empreinteZones();
+$dernierCalcul = cache()->get('legacy.ressources-carte');
 
-//Calcul total des ressources de la carte.
+if (is_array($dernierCalcul)
+    && $dernierCalcul['zones'] === $zonesActuelles
+    && $dernierCalcul['pays'] === $empreintePays()
+) {
+    extract($dernierCalcul['variables']);
+} else {
+    do {
+        // Recherche des mesures des zones de la carte pour calcul ressources
 
-    $tot_budget = 0;
-    $tot_industrie = 0;
-    $tot_commerce = 0;
-    $tot_agriculture = 0;
-    $tot_tourisme = 0;
-    $tot_recherche = 0;
-    $tot_environnement = 0;
-    $tot_education = 0;
-    $tot_population = 0;
-    $tot_emploi = 0;
-    while ($row_geometries = mysql_fetch_assoc($geometries)) {
-        $surface = $row_geometries['mesure'];
-        $typeZone = $row_geometries['ch_geo_type'];
-        ressourcesGeometrie($surface, $typeZone, $budget, $industrie, $commerce, $agriculture, $tourisme, $recherche,
-            $environnement, $education, $label, $population, $emploi);
-        $tot_budget += $budget;
-        $tot_industrie += $industrie;
-        $tot_commerce += $commerce;
-        $tot_agriculture += $agriculture;
-        $tot_tourisme += $tourisme;
-        $tot_recherche += $recherche;
-        $tot_environnement += $environnement;
-        $tot_education += $education;
-        $tot_population += $population;
-        $tot_emploi += $emploi;
-    }
+        $query_geometries = sprintf("SELECT SUM(ch_geo_mesure) as mesure, ch_geo_type FROM geometries WHERE ch_geo_pay_id = %s AND ch_geo_type != 'maritime' AND ch_geo_type != 'region' GROUP BY ch_geo_type ORDER BY ch_geo_geometries",
+            escape_sql($row_pays['ch_pay_id'], "int"));
+        $geometries = mysql_query($query_geometries, $maconnexion);
 
-//Enregistrement du total des ressources de la carte.
-    $updateSQL = sprintf("UPDATE pays SET ch_pay_budget_carte=%s, ch_pay_industrie_carte=%s, ch_pay_commerce_carte=%s, ch_pay_agriculture_carte=%s, ch_pay_tourisme_carte=%s, ch_pay_recherche_carte=%s, ch_pay_environnement_carte=%s, ch_pay_education_carte=%s, ch_pay_population_carte=%s, ch_pay_emploi_carte = %s WHERE ch_pay_id=%s",
-        escape_sql($tot_budget, "int"),
-        escape_sql($tot_industrie, "int"),
-        escape_sql($tot_commerce, "int"),
-        escape_sql($tot_agriculture, "int"),
-        escape_sql($tot_tourisme, "int"),
-        escape_sql($tot_recherche, "int"),
-        escape_sql($tot_environnement, "int"),
-        escape_sql($tot_education, "int"),
-        escape_sql($tot_population, "int"),
-        escape_sql($tot_emploi, "int"),
-        escape_sql($row_pays['ch_pay_id'], "int"));
+        // Calcul total des ressources de la carte.
 
-    $Result2 = mysql_query($updateSQL, $maconnexion);
-    mysql_free_result($geometries);
+        $tot_budget = 0;
+        $tot_industrie = 0;
+        $tot_commerce = 0;
+        $tot_agriculture = 0;
+        $tot_tourisme = 0;
+        $tot_recherche = 0;
+        $tot_environnement = 0;
+        $tot_education = 0;
+        $tot_population = 0;
+        $tot_emploi = 0;
+        while ($row_geometries = mysql_fetch_assoc($geometries)) {
+            $surface = $row_geometries['mesure'];
+            $typeZone = $row_geometries['ch_geo_type'];
+            ressourcesGeometrie($surface, $typeZone, $budget, $industrie, $commerce, $agriculture, $tourisme, $recherche,
+                $environnement, $education, $label, $population, $emploi);
+            $tot_budget += $budget;
+            $tot_industrie += $industrie;
+            $tot_commerce += $commerce;
+            $tot_agriculture += $agriculture;
+            $tot_tourisme += $tourisme;
+            $tot_recherche += $recherche;
+            $tot_environnement += $environnement;
+            $tot_education += $education;
+            $tot_population += $population;
+            $tot_emploi += $emploi;
+        }
 
-    $surface = 0;
-    $typeZone = 0;
-    $tot_budget = 0;
-    $tot_industrie = 0;
-    $tot_commerce = 0;
-    $tot_agriculture = 0;
-    $tot_tourisme = 0;
-    $tot_recherche = 0;
-    $tot_environnement = 0;
-    $tot_education = 0;
-    $tot_population = 0;
-    $tot_emploi = 0;
-} while ($row_pays = mysql_fetch_assoc($pays));
+        // Enregistrement du total des ressources de la carte.
+        $updateSQL = sprintf("UPDATE pays SET ch_pay_budget_carte=%s, ch_pay_industrie_carte=%s, ch_pay_commerce_carte=%s, ch_pay_agriculture_carte=%s, ch_pay_tourisme_carte=%s, ch_pay_recherche_carte=%s, ch_pay_environnement_carte=%s, ch_pay_education_carte=%s, ch_pay_population_carte=%s, ch_pay_emploi_carte = %s WHERE ch_pay_id=%s",
+            escape_sql($tot_budget, "int"),
+            escape_sql($tot_industrie, "int"),
+            escape_sql($tot_commerce, "int"),
+            escape_sql($tot_agriculture, "int"),
+            escape_sql($tot_tourisme, "int"),
+            escape_sql($tot_recherche, "int"),
+            escape_sql($tot_environnement, "int"),
+            escape_sql($tot_education, "int"),
+            escape_sql($tot_population, "int"),
+            escape_sql($tot_emploi, "int"),
+            escape_sql($row_pays['ch_pay_id'], "int"));
+
+        $Result2 = mysql_query($updateSQL, $maconnexion);
+        mysql_free_result($geometries);
+
+        $surface = 0;
+        $typeZone = 0;
+        $tot_budget = 0;
+        $tot_industrie = 0;
+        $tot_commerce = 0;
+        $tot_agriculture = 0;
+        $tot_tourisme = 0;
+        $tot_recherche = 0;
+        $tot_environnement = 0;
+        $tot_education = 0;
+        $tot_population = 0;
+        $tot_emploi = 0;
+    } while ($row_pays = mysql_fetch_assoc($pays));
+
+    cache()->put('legacy.ressources-carte', [
+        'zones' => $zonesActuelles,
+        'pays' => $empreintePays(),
+        'variables' => array_intersect_key(get_defined_vars(), array_flip([
+            'budget', 'industrie', 'commerce', 'agriculture', 'tourisme', 'recherche', 'environnement', 'education',
+            'label', 'population', 'emploi', 'surface', 'typeZone', 'tot_budget', 'tot_industrie', 'tot_commerce',
+            'tot_agriculture', 'tot_tourisme', 'tot_recherche', 'tot_environnement', 'tot_education',
+            'tot_population', 'tot_emploi', 'row_pays',
+        ])),
+    ], now()->addHour());
+}
 
 
 /* Vérification des propositions */
