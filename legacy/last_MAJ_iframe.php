@@ -86,16 +86,17 @@ INNER JOIN villes ON ch_inf_villeid = ch_vil_ID
 INNER JOIN users ON ch_vil_user = ch_use_id
 WHERE ch_inf_statut = 2 AND ch_vil_capitale <> 3
 ORDER BY date DESC";
-$query_limit_LastCommunique = sprintf("%s LIMIT %d, %d", $query_LastCommunique, $startRow_LastCommunique, $maxRows_LastCommunique);
-$LastCommunique = mysql_query($query_limit_LastCommunique, $maconnexion);
-$row_LastCommunique = mysql_fetch_assoc($LastCommunique);
-
 if (isset($_GET['totalRows_LastCommunique'])) {
   $totalRows_LastCommunique = $_GET['totalRows_LastCommunique'];
+  $query_limit_LastCommunique = sprintf("%s LIMIT %d, %d", $query_LastCommunique, $startRow_LastCommunique, $maxRows_LastCommunique);
+  $LastCommunique = mysql_query($query_limit_LastCommunique, $maconnexion);
 } else {
-  $all_LastCommunique = mysql_query($query_LastCommunique);
-  $totalRows_LastCommunique = mysql_num_rows($all_LastCommunique);
+  $LastCommunique = mysql_query($query_LastCommunique, $maconnexion);
+  $totalRows_LastCommunique = mysql_num_rows($LastCommunique);
+  for ($i = 0; $i < $startRow_LastCommunique && mysql_fetch_assoc($LastCommunique); $i++);
 }
+$row_LastCommunique = mysql_fetch_assoc($LastCommunique);
+$displayedRows_LastCommunique = 0;
 $totalPages_LastCommunique = ceil($totalRows_LastCommunique/$maxRows_LastCommunique)-1;
 
 $queryString_LastCommunique = "";
@@ -751,7 +752,8 @@ Eventy::action('display.beforeHeadClosingTag')
       </div>
     </li>
     <?php } ?>
-    <?php } while ($row_LastCommunique = mysql_fetch_assoc($LastCommunique));?>
+    <?php } while (++$displayedRows_LastCommunique < $maxRows_LastCommunique
+        && $row_LastCommunique = mysql_fetch_assoc($LastCommunique));?>
   </ul>
   <?php if ($pageNum_LastCommunique < $totalPages_LastCommunique) { // Show if not last page ?>
 
