@@ -8,7 +8,7 @@ Le Monde GC est l'application Web de « Génération City », un jeu de construc
 
 ## Commandes
 
-Les commandes s'exécutent normalement dans le conteneur Docker de développement (`docker compose -p mondegc_dev exec app /bin/bash` depuis `.devcontainer/`), mais fonctionnent de la même façon en local si PHP 8.1 + Composer + une base MySQL/MariaDB sont disponibles.
+Les commandes s'exécutent normalement dans le conteneur Docker de développement (`docker compose -p mondegc_dev exec -u app app /bin/bash` depuis `.devcontainer/`), mais fonctionnent de la même façon en local si PHP 8.1 + Composer + une base MySQL/MariaDB sont disponibles.
 
 - Installer les dépendances PHP : `composer install`
 - Installer les dépendances JS : `npm install`

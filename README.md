@@ -32,7 +32,6 @@ Liens : [Site du Monde GC](https://generation-city.com/monde/) -
   - [Télécharger les données de cartographie](#télécharger-les-données-de-cartographie)
   - [Lancement et arrêt de l'application](#lancement-et-arrêt-de-lapplication)
 - [Développement et tests](#développement-et-tests)
-  - [Structure des dépôts Git](#structure-des-dépôts-git)
   - [Gestion des bibliothèques externes](#gestion-des-bibliothèques-externes)
     - [Gérer des dépendances Composer](#gérer-des-dépendances-composer)
     - [Gérer les assets CSS et JavaScript](#gérer-les-assets-css-et-javascript)
@@ -166,15 +165,6 @@ Le processus de développement suit les règles décrites par **GitHub Flow**. P
 [cet article](https://www.alexhyett.com/git-flow-github-flow/#what-is-github-flow) donne des détails sur le cadre posé 
 par cette stratégie de branche. Pour plus d'informations sur les modalités de contribution, consultez le document
 [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### Structure des dépôts Git
-
-Les sources du site sont gérées par Git, hébergées sur un certain nombre de plateformes.
-
-| Plateforme |                          Dépôt                          | Complet ? | Visibilité | Commentaires                             |
-|:----------:|:-------------------------------------------------------:|:---------:|:----------:|:-----------------------------------------|
-|   GitHub   |   [Roxayl/mondegc](https://github.com/Roxayl/mondegc)   |    Oui    |   Public   | Dépôt principal                          |
-| Bitbucket  | [Roxayl/mondegc](https://bitbucket.org/Roxayl/mondegc/) |    Oui    |   Privée   | Miroir du dépôt principal, lecture seule |
 
 ### Gestion des bibliothèques externes
 

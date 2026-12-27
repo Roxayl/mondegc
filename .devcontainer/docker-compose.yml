@@ -1,13 +1,20 @@
 services:
 
   app:
-    build: .
+    build:
+      context: .
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
     container_name: mondegc_app
     ports:
       - "80:80"
     tty: true
+    environment:
+      APACHE_RUN_USER: app
+      APACHE_RUN_GROUP: app
     volumes:
-      - ../:/var/www/html:cached
+      - ../:/var/www/html
     depends_on:
       - mysql
       - mailhog
@@ -18,7 +25,7 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./mysql/data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
       - ./mysql/entrypoint:/docker-entrypoint-initdb.d
     command:
       - --default-authentication-plugin=mysql_native_password
@@ -49,3 +56,6 @@ services:
     ports:
       - "1025:1025"  # smtp server
       - "8025:8025"  # web ui
+
+volumes:
+  mysql_data:
