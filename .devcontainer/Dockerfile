@@ -43,6 +43,13 @@ RUN     apt-get install -qy \
 RUN     docker-php-ext-configure zip > /dev/null 2>&1 && \
         docker-php-ext-install -j$(nproc) gd iconv mbstring opcache pdo pdo_mysql zip > /dev/null 2>&1
 
+RUN     printf '[client]\nssl-verify-server-cert=off\n' > /etc/mysql/conf.d/dev-client.cnf
+
+ARG     APP_UID=1000
+ARG     APP_GID=1000
+RUN     groupadd -o -g ${APP_GID} app && \
+        useradd -o -m -u ${APP_UID} -g app -s /bin/bash app
+
 # Importe la configuration PHP.
 COPY    php/php.ini /usr/local/etc/php/conf.d/app.ini
 
