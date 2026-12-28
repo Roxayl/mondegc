@@ -38,8 +38,7 @@ if((isset($_POST['monument_ID'])) && ($_POST['monument_ID'] != "")) {
 
     getErrorMessage('success', "Le monument a été supprimé avec succès.");
 
-    $deleteGoTo = DEF_URI_PATH . "back/ville_modifier.php#mes-monuments";
-    appendQueryString($deleteGoTo);
+    $deleteGoTo = DEF_URI_PATH . 'back/ville_modifier.php?ville-ID=' . (int)$eloquentPatrimoine->ch_pat_villeID . '#mes-monuments';
     header(sprintf("Location: %s", $deleteGoTo));
     exit;
 }

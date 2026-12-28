@@ -20,7 +20,7 @@ class Vote extends BaseModel {
 
         // Vérifier que le pays peut voter.
         $paysVotes = $voteList->getUserVotes($_SESSION['userObject']);
-        if(count($paysVotes) == 0) {
+        if(!isset($paysVotes[(int)$this->get('id')])) {
             $return[] = array(
                 'targetedField' =>'ID_pays',
                 'errorMessage' => "Vous n'êtes pas autorisé à voter à ce scrutin."
@@ -36,8 +36,8 @@ class Vote extends BaseModel {
             );
         }
 
-        $countResponses = $proposal->getResponses();
-        if($this->get('reponse_choisie') < 0 && $this->get('reponse_choisie') > $countResponses) {
+        $reponse = $this->get('reponse_choisie');
+        if($reponse !== null && !in_array((string)$reponse, array_map('strval', array_keys($proposal->getResponses())), true)) {
             $return[] = array(
                 'targetedField' => null,
                 'errorMessage' => "Votre vote ne correspond pas à une réponse."

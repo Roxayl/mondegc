@@ -1,6 +1,7 @@
 <?php
 
 use GenCity\Monde\Institut\Institut;
+use Roxayl\MondeGC\Models\Patrimoine;
 
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
@@ -83,11 +84,12 @@ $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.
 appendQueryString($editFormAction);
 
 if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "modifier_monument")) {
-  $updateSQL = sprintf("UPDATE patrimoine SET ch_pat_label=%s, ch_pat_statut=%s, ch_pat_paysID=%s, ch_pat_villeID=%s, ch_pat_date=%s, ch_pat_mis_jour=%s, ch_pat_nb_update=%s, ch_pat_coord_X=%s, ch_pat_coord_Y=%s, ch_pat_nom=%s, ch_pat_lien_img1=%s, ch_pat_lien_img2=%s, ch_pat_lien_img3=%s, ch_pat_lien_img4=%s, ch_pat_lien_img5=%s, ch_pat_legende_img1=%s, ch_pat_legende_img2=%s, ch_pat_legende_img3=%s, ch_pat_legende_img4=%s, ch_pat_legende_img5=%s, ch_pat_description=%s WHERE ch_pat_id=%s",
+  $eloquentPatrimoine = Patrimoine::query()->findOrFail($_POST['ch_pat_id'] ?? 0);
+  requirePaysPermission($eloquentPatrimoine->ville->ch_vil_paysID);
+
+  $updateSQL = sprintf("UPDATE patrimoine SET ch_pat_label=%s, ch_pat_statut=%s, ch_pat_date=%s, ch_pat_mis_jour=%s, ch_pat_nb_update=%s, ch_pat_coord_X=%s, ch_pat_coord_Y=%s, ch_pat_nom=%s, ch_pat_lien_img1=%s, ch_pat_lien_img2=%s, ch_pat_lien_img3=%s, ch_pat_lien_img4=%s, ch_pat_lien_img5=%s, ch_pat_legende_img1=%s, ch_pat_legende_img2=%s, ch_pat_legende_img3=%s, ch_pat_legende_img4=%s, ch_pat_legende_img5=%s, ch_pat_description=%s WHERE ch_pat_id=%s",
                        escape_sql($_POST['ch_pat_label'], "text"),
                        escape_sql($_POST['ch_pat_statut'], "int"),
-                       escape_sql($_POST['ch_pat_paysID'], "int"),
-                       escape_sql($_POST['ch_pat_villeID'], "int"),
                        escape_sql($_POST['ch_pat_date'], "date"),
                        escape_sql($_POST['ch_pat_mis_jour'], "date"),
                        escape_sql($_POST['ch_pat_nb_update'], "int"),
@@ -112,7 +114,7 @@ if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "modifier_monument")
 
   getErrorMessage('success', "Le monument a été modifié avec succès.");
 
-  $updateGoTo = DEF_URI_PATH . "back/ville_modifier.php?ville-ID=" . $_POST['ch_pat_villeID'] . "#mes-monuments";
+  $updateGoTo = DEF_URI_PATH . "back/ville_modifier.php?ville-ID=" . (int)$eloquentPatrimoine->ch_pat_villeID . "#mes-monuments";
   appendQueryString($updateGoTo);
   header(sprintf("Location: %s", $updateGoTo));
   exit;
@@ -308,7 +310,7 @@ Eventy::action('display.beforeHeadClosingTag')
         </div>
 
         <div class="controls">
-          <button type="submit" class="btn btn-primary">Envoyer</button>&nbsp;&nbsp;<a class="btn btn-danger" href="ville_modifier.php">Annuler</a>
+          <button type="submit" class="btn btn-primary">Envoyer</button>&nbsp;&nbsp;<a class="btn btn-danger" href="ville_modifier.php?ville-ID=<?= e($row_monument['ch_pat_villeID']) ?>">Annuler</a>
         </div>
         <input type="hidden" name="MM_insert" value="ajout_monument">
         <input type="hidden" name="MM_update" value="modifier_monument">

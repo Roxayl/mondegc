@@ -20,6 +20,8 @@ $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.
 appendQueryString($editFormAction);
 
 if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_ville")) {
+    requirePaysPermission($_POST['ch_vil_paysID'] ?? 0);
+
     $eloquentVille = new Ville();
     $eloquentVille->fill(request()->all($eloquentVille->getFillable()));
     $eloquentVille->ch_vil_coord_X = $_POST['form_coord_X'];

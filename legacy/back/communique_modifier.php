@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Gate;
+use Roxayl\MondeGC\Models\Communique;
 use Roxayl\MondeGC\Models\Organisation;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -20,26 +22,14 @@ appendQueryString($editFormAction);
 
 if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "modifier_communique")) {
 
-    if($_POST['ch_com_categorie'] == 'organisation') {
-        $organisation = Organisation::query()->findOrFail($_POST['ch_com_element_id']);
-        if(!auth()->user()->can('update', $organisation)) {
-            throw new AccessDeniedHttpException();
-        }
-    }
+    $eloquentCommunique = Communique::query()->findOrFail($_POST['ch_com_ID'] ?? 0);
+    Gate::authorize('update', $eloquentCommunique);
 
-    $updateSQL = sprintf("UPDATE communiques SET ch_com_label=%s, ch_com_statut=%s, ch_com_categorie=%s, ch_com_element_id=%s, ch_com_user_id=%s, ch_com_date=%s, ch_com_date_mis_jour=%s, ch_com_titre=%s, ch_com_contenu=%s WHERE ch_com_ID=%s",
-           escape_sql($_POST['ch_com_label'], "text"),
-           escape_sql($_POST['ch_com_statut'], "int"),
-           escape_sql($_POST['ch_com_categorie'], "text"),
-           escape_sql($_POST['ch_com_element_id'], "int"),
-           escape_sql($_POST['ch_com_user_id'], "int"),
-           escape_sql($_POST['ch_com_date'], "date"),
-           escape_sql($_POST['ch_com_date_mis_jour'], "date"),
-           escape_sql($_POST['ch_com_titre'], "text"),
-           escape_sql($_POST['ch_com_contenu'], "text"),
-           escape_sql($_POST['ch_com_ID'], "int"));
-
-    $Result1 = mysql_query($updateSQL, $maconnexion);
+    $eloquentCommunique->update([
+        'ch_com_statut' => (int)$_POST['ch_com_statut'],
+        'ch_com_titre' => $_POST['ch_com_titre'] ?? null,
+        'ch_com_contenu' => $_POST['ch_com_contenu'],
+    ]);
 
     $this_com_id = (int)$_POST['ch_com_ID'];
     $banner_text = "Votre communiqué a été modifié ! Ouf !<br />";
@@ -67,6 +57,8 @@ $totalRows_communique = mysql_num_rows($communique);
 
 if(!$totalRows_communique)
     throw new NotFoundHttpException();
+
+Gate::authorize('update', Communique::query()->findOrFail($row_communique['ch_com_ID']));
 
 $cat = $row_communique['ch_com_categorie'];
 $elementID = $row_communique['ch_com_element_id'];

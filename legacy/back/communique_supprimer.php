@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Gate;
+use Roxayl\MondeGC\Models\Communique;
 use Roxayl\MondeGC\Services\HelperService;
 
 //deconnexion
@@ -14,7 +16,7 @@ if(!isset($_SESSION['userObject'])) {
 // suppression du communiqué
 
 if ((isset($_POST['communique-ID'])) && ($_POST['communique-ID'] != "")) {
-  requireCommuniquePermission($_POST['communique-ID']);
+  Gate::authorize('delete', Communique::query()->findOrFail($_POST['communique-ID']));
 
   $deleteSQL = sprintf("DELETE FROM communiques WHERE ch_com_ID=%s",
                        escape_sql($_POST['communique-ID'], "int"));

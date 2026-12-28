@@ -15,6 +15,7 @@ use Roxayl\MondeGC\Http\Requests\Organisation\MigrateType;
 use Roxayl\MondeGC\Models\Communique;
 use Roxayl\MondeGC\Models\Organisation;
 use Roxayl\MondeGC\Models\OrganisationMember;
+use Roxayl\MondeGC\Models\Pays;
 
 class OrganisationController extends Controller
 {
@@ -56,6 +57,9 @@ class OrganisationController extends Controller
     {
         $this->authorize('create', Organisation::class);
 
+        $pays = Pays::query()->findOrFail($request->input('pays_id'));
+        abort_unless(auth()->user()->ownsPays($pays), 403);
+
         $organisation = new Organisation();
         $organisation->fill($request->all($organisation->getFillable()));
 
@@ -70,7 +74,7 @@ class OrganisationController extends Controller
         $memberData = [
             'organisation_id' => $organisation->id,
             'permissions' => Organisation::$permissions['owner'],
-            'pays_id' => $request->input('pays_id'),
+            'pays_id' => $pays->ch_pay_id,
         ];
         OrganisationMember::create($memberData);
 

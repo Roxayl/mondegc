@@ -1,5 +1,6 @@
 <?php
 
+use GenCity\Monde\User;
 use Roxayl\MondeGC\Services\AuthenticationService;
 use Illuminate\Session\TokenMismatchException;
 
@@ -175,17 +176,32 @@ $url_en_cours = "https://".$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];
 
 // *** Enregistrement commentaires.
 if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_communique")) {
+    if (!isset($_SESSION['userObject'])
+        || !in_array($_POST['ch_com_categorie'] ?? null,
+            ['com_pays', 'com_ville', 'com_communique', 'com_monument', 'com_fait_his'], true)) {
+        abort(403);
+    }
+
+    $commentairePaysId = (int) ($_POST['ch_com_pays_id'] ?? 0);
+    $commentairePaysAutorises = array_map('intval', array_column(
+        $_SESSION['userObject']->getCountries(User::getUserPermission('Dirigeant')), 'ch_pay_id'));
+    if ($commentairePaysId !== 0 && !in_array($commentairePaysId, $commentairePaysAutorises, true)) {
+        abort(403);
+    }
+
+    $commentaireDate = date('Y-m-d H:i:s');
+
     $insertSQL = sprintf("INSERT INTO communiques (ch_com_label, ch_com_statut, ch_com_categorie, ch_com_element_id, ch_com_user_id, ch_com_date, ch_com_date_mis_jour, ch_com_titre, ch_com_contenu, ch_com_pays_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-        escape_sql($_POST['ch_com_label'], "text"),
-        escape_sql($_POST['ch_com_statut'], "int"),
+        escape_sql('communique', "text"),
+        escape_sql(1, "int"),
         escape_sql($_POST['ch_com_categorie'], "text"),
         escape_sql($_POST['ch_com_element_id'], "int"),
-        escape_sql($_POST['ch_com_user_id'], "int"),
-        escape_sql($_POST['ch_com_date'], "date"),
-        escape_sql($_POST['ch_com_date_mis_jour'], "date"),
-        escape_sql($_POST['ch_com_titre'], "text"),
+        escape_sql($_SESSION['userObject']->get('ch_use_id'), "int"),
+        escape_sql($commentaireDate, "date"),
+        escape_sql($commentaireDate, "date"),
+        escape_sql(null, "text"),
         escape_sql($_POST['ch_com_contenu'], "text"),
-        escape_sql($_POST['ch_com_pays_id'], 'int'));
+        escape_sql($commentairePaysId ?: null, 'int'));
 
     $Result3 = mysql_query($insertSQL, $maconnexion);
 

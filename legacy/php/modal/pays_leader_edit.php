@@ -34,7 +34,10 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_edit"))
         exit;
     }
 
-    $permissions = $_POST['permissions'];
+    $permissions = (int) ($_POST['permissions'] ?? 0);
+    if(! in_array($permissions, [Pays::$permissions['codirigeant'], Pays::$permissions['dirigeant']], true)) {
+        abort(400);
+    }
 
     if($thisPays->getUserPermission($thisUser) >= Pays::$permissions['dirigeant'] &&
         count($thisPays->getLeaders(Pays::$permissions['dirigeant'])) <= 1 &&

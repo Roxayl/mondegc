@@ -23,7 +23,7 @@ class ProposalDebate {
 
         $return = array();
 
-        if(!isset($_SESSION['userObject']) && $_SESSION['userObject']->minStatus('Dirigeant')) {
+        if(!isset($_SESSION['userObject']) || !$_SESSION['userObject']->minStatus('Dirigeant')) {
             $return[] = array(
                 'targetedField' => null,
                 'errorMessage' => "Vous devez être connecté et être dirigeant d'un pays pour pouvoir modifier"
@@ -71,8 +71,10 @@ class ProposalDebate {
 
     public function set($array) {
 
-        foreach($array as $field => $value) {
-            $this->proposal->set($field, $value);
+        foreach(array('link_debate', 'link_debate_name', 'link_wiki', 'link_wiki_name') as $field) {
+            if(isset($array[$field])) {
+                $this->proposal->set($field, (string)$array[$field]);
+            }
         }
 
     }

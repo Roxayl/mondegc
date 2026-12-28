@@ -26,8 +26,14 @@ $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.
 appendQueryString($editFormAction);
 
 if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_monument")) {
+    $villePaysID = villePaysId($_POST['ch_pat_villeID'] ?? 0);
+    if($villePaysID === null) {
+        abort(404);
+    }
+    requirePaysPermission($villePaysID);
+
     $insertSQL = sprintf("INSERT INTO patrimoine (ch_pat_paysID, ch_pat_villeID, ch_pat_label, ch_pat_date, ch_pat_mis_jour, ch_pat_nb_update, ch_pat_coord_X, ch_pat_coord_Y, ch_pat_nom, ch_pat_statut, ch_pat_lien_img1, ch_pat_lien_img2, ch_pat_lien_img3, ch_pat_lien_img4, ch_pat_lien_img5, ch_pat_legende_img1, ch_pat_legende_img2, ch_pat_legende_img3, ch_pat_legende_img4, ch_pat_legende_img5, ch_pat_description) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-        escape_sql($_POST['ch_pat_paysID'], "int"),
+        escape_sql($villePaysID, "int"),
         escape_sql($_POST['ch_pat_villeID'], "int"),
         escape_sql($_POST['ch_pat_label'], "text"),
         escape_sql($_POST['ch_pat_date'], "date"),
@@ -54,7 +60,7 @@ if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_monument")) {
     getErrorMessage('success', "Votre monument <strong>"
         . e($_POST['ch_pat_nom']) . "</strong> a été ajouté avec succès !");
 
-    $insertGoTo = DEF_URI_PATH . "back/ville_modifier.php";
+    $insertGoTo = DEF_URI_PATH . "back/ville_modifier.php?ville-ID=" . (int)$_POST['ch_pat_villeID'];
     appendQueryString($insertGoTo);
     header(sprintf("Location: %s", $insertGoTo));
     exit;
@@ -264,7 +270,7 @@ Eventy::action('display.beforeHeadClosingTag')
             <span class="textfieldMaxCharsMsg">50 caract&egrave;res maximum.</span></div>
         </div>
         <div class="controls">
-          <button type="submit" class="btn btn-primary">C'est parti !</button>&nbsp;&nbsp;<a class="btn btn-danger" href="ville_modifier.php">Annuler</a>
+          <button type="submit" class="btn btn-primary">C'est parti !</button>&nbsp;&nbsp;<a class="btn btn-danger" href="ville_modifier.php?ville-ID=<?= e($ville_ID) ?>">Annuler</a>
         </div>
         <input type="hidden" name="MM_insert" value="ajout_monument">
       </form>

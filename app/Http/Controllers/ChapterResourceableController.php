@@ -22,6 +22,8 @@ class ChapterResourceableController extends Controller
      */
     public function show(Chapter $chapter, StringBladeService $stringBlade): Response
     {
+        $this->authorize('display', Chapter::class);
+
         $blade = '<x-chapter.chapter-resources :chapter="$chapter" />';
 
         $html = $stringBlade->render(
@@ -37,6 +39,8 @@ class ChapterResourceableController extends Controller
      */
     public function manage(Chapter $chapter): View
     {
+        $this->authorize('createResourceables', $chapter);
+
         return view('chapter-resourceable.manage', compact('chapter'));
     }
 
@@ -48,6 +52,8 @@ class ChapterResourceableController extends Controller
      */
     public function create(Chapter $chapter): View
     {
+        $this->authorize('createResourceables', $chapter);
+
         return view('chapter-resourceable.create', compact('chapter'));
     }
 

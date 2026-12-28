@@ -30,7 +30,10 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_add")) 
     }
 
     else {
-        $permissions = $_POST['permissions'];
+        $permissions = (int) ($_POST['permissions'] ?? 0);
+        if(! in_array($permissions, [Pays::$permissions['codirigeant'], Pays::$permissions['dirigeant']], true)) {
+            abort(400);
+        }
         $thisUser = new User($user_ID);
         $thisPays->addLeader($thisUser, $permissions);
         getErrorMessage('success', e($thisUser->ch_use_login) . " a été ajouté comme "

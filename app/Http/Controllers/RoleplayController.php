@@ -87,7 +87,7 @@ class RoleplayController extends Controller
      */
     public function edit(Roleplay $roleplay): View
     {
-        $this->authorize('display', Roleplay::class);
+        $this->authorize('manage', $roleplay);
 
         return view('roleplay.edit')->with('roleplay', $roleplay);
     }
@@ -135,7 +135,7 @@ class RoleplayController extends Controller
      */
     public function delete(Roleplay $roleplay): View
     {
-        $this->authorize('display', Roleplay::class);
+        $this->authorize('manage', $roleplay);
 
         return view('roleplay.delete')->with('roleplay', $roleplay);
     }
@@ -148,7 +148,7 @@ class RoleplayController extends Controller
      */
     public function destroy(Roleplay $roleplay): RedirectResponse
     {
-        $this->authorize('display', Roleplay::class);
+        $this->authorize('manage', $roleplay);
 
         $roleplay->delete();
 

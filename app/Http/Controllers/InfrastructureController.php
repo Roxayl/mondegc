@@ -146,9 +146,12 @@ class InfrastructureController extends Controller
     public function update(Request $request, int $id): RedirectResponse
     {
         $infrastructure = Infrastructure::query()->findOrFail($id);
-        $infrastructure->fill($request->all());
 
         $this->authorize('manageInfrastructure', $infrastructure->infrastructurable);
+
+        $infrastructure->fill($request->except([
+            'ch_inf_off_id', 'ch_inf_villeid', 'infrastructurable_type', 'infrastructurable_id',
+        ]));
 
         $infrastructure->update();
 

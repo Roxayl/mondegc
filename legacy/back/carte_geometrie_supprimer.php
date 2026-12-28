@@ -25,6 +25,11 @@ if( !auth()->user()->hasMinPermission('ocgc') &&
 {
     throw new AccessDeniedHttpException();
 }
+if( !auth()->user()->hasMinPermission('ocgc') &&
+    in_array($geometry->ch_geo_type, ['terre', 'frontiere'], true) )
+{
+    throw new AccessDeniedHttpException();
+}
 
 if ((isset($_POST['ch_geo_id'])) && ($_POST['ch_geo_id'] != "")) {
   $deleteSQL = sprintf("DELETE FROM geometries WHERE ch_geo_id=%s",

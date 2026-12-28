@@ -41,10 +41,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if(isset($_POST['voteCast'])) {
 
-        $postVoteModel = new \GenCity\Proposal\Vote($_POST['voteCast']['id']);
+        $postVoteModel = new Vote((int)($_POST['voteCast']['id'] ?? 0));
 
-        $postVoteModel->set('reponse_choisie', $_POST['voteCast']['reponse_choisie']);
-        $voteValidate = $postVoteModel->validate($voteList, $formProposal);
+        $postVoteModel->set('reponse_choisie', $_POST['voteCast']['reponse_choisie'] ?? null);
+        $voteValidate = isset($_SESSION['userObject'])
+            ? $postVoteModel->validate($voteList, $formProposal)
+            : array(array('errorMessage' => "Vous devez être connecté pour voter."));
 
         if(empty($voteValidate)) {
             $postVoteModel->castVote();

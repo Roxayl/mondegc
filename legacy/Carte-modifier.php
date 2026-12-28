@@ -60,8 +60,8 @@ if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_feature")) {
         $insertSQL = sprintf("INSERT INTO geometries (ch_geo_wkt, ch_geo_pay_id, ch_geo_user, ch_geo_maj_user, ch_geo_date, ch_geo_mis_jour, ch_geo_geometries, ch_geo_mesure, ch_geo_type, ch_geo_nom) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             escape_sql($_POST['ch_geo_wkt'], "text"),
             escape_sql($colname_paysID, "int"),
-            escape_sql($_POST['ch_geo_user'], "int"),
-            escape_sql($_POST['ch_geo_maj_user'], "int"),
+            escape_sql($_SESSION['userObject']->get('ch_use_id'), "int"),
+            escape_sql($_SESSION['userObject']->get('ch_use_id'), "int"),
             escape_sql($_POST['ch_geo_date'], "date"),
             escape_sql($_POST['ch_geo_mis_jour'], "date"),
             escape_sql($_POST['ch_geo_geometries'], "text"),
@@ -120,12 +120,12 @@ if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_feature")) {
  * MODIFIER GEOMETRIE
  */
 if((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "modifier_feature")) {
-    $paysid = $_POST['ch_geo_pay_id'];
+    $paysid = $colname_paysID;
 
     // Obtenir l'ancienne version de l'élément.
     $eloquentGeometry = Geometry::query()->findOrFail($_POST['ch_geo_id']);
     $isSpecialZone = in_array($eloquentGeometry->ch_geo_type, $nonModifiableZones);
-    if(!$user_has_admin_perm && $isSpecialZone) {
+    if(!$user_has_admin_perm && ($isSpecialZone || in_array($_POST['ch_geo_type'], $nonModifiableZones))) {
         getErrorMessage('error', "Vous ne pouvez pas modifier de zone de type "
             . e($eloquentGeometry->ch_geo_type) . ". Vous ne disposez pas des permissions "
             . "nécessaires.");
@@ -134,9 +134,9 @@ if((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "modifier_feature")) 
     else {
         $updateSQL = sprintf("UPDATE geometries SET ch_geo_wkt=%s, ch_geo_pay_id=%s, ch_geo_user=%s, ch_geo_maj_user=%s, ch_geo_date=%s, ch_geo_mis_jour=%s, ch_geo_geometries=%s, ch_geo_mesure=%s, ch_geo_type=%s, ch_geo_nom=%s WHERE ch_geo_id=%s",
             escape_sql($_POST['ch_geo_wkt'], "text"),
-            escape_sql($_POST['ch_geo_pay_id'], "int"),
-            escape_sql($_POST['ch_geo_user'], "int"),
-            escape_sql($_POST['ch_geo_maj_user'], "int"),
+            escape_sql($paysid, "int"),
+            escape_sql($eloquentGeometry->ch_geo_user, "int"),
+            escape_sql($_SESSION['userObject']->get('ch_use_id'), "int"),
             escape_sql($_POST['ch_geo_date'], "date"),
             escape_sql($_POST['ch_geo_mis_jour'], "date"),
             escape_sql($_POST['ch_geo_geometries'], "text"),

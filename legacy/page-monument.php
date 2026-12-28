@@ -157,9 +157,11 @@ $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.
 appendQueryString($editFormAction);
 
 if((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "ajouter_actu")) {
+    requirePaysPermission($row_monument['ch_pat_paysID']);
+
     $updateSQL = sprintf("UPDATE patrimoine SET ch_pat_commentaire=%s WHERE ch_pat_id=%s",
         escape_sql($_POST['ch_pat_commentaire'], "text"),
-        escape_sql($_POST['ch_pat_id'], "int"));
+        escape_sql($row_monument['ch_pat_id'], "int"));
 
     $Result1 = mysql_query($updateSQL, $maconnexion);
     getErrorMessage('success', "L'actualité de l'entreprise a été modifiée avec succès !");

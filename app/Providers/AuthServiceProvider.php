@@ -20,6 +20,7 @@ class AuthServiceProvider extends ServiceProvider
         Models\Chapter::class => Policies\ChapterPolicy::class,
         Models\ChapterEntry::class => Policies\ChapterEntryPolicy::class,
         Models\ChapterResourceable::class => Policies\ChapterResourceablePolicy::class,
+        Models\Communique::class => Policies\CommuniquePolicy::class,
         Models\Infrastructure::class => Policies\InfrastructurePolicy::class,
         Models\Organisation::class => Policies\OrganisationPolicy::class,
         Models\OrganisationMember::class => Policies\OrganisationMemberPolicy::class,

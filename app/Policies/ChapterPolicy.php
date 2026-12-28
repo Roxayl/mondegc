@@ -25,7 +25,7 @@ class ChapterPolicy implements VersionablePolicy
      */
     public function viewAny(?CustomUser $user): bool
     {
-        return $this->viewAny($user);
+        return $this->display($user);
     }
 
     /**

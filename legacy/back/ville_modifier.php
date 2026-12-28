@@ -20,18 +20,17 @@ if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "ajout_ville")) {
     $eloquentVille = EloquentVille::findOrFail($_POST['ch_vil_ID']);
 
     if(! auth()->check() || ! auth()->user()->can('update', $eloquentVille)) {
-        getErrorMessage('error', "Vous n'avez pas accès à cette partie.");
+        abort(403);
     }
 
-    $eloquentVille->fill(request()->all($eloquentVille->getFillable()));
+    $eloquentVille->fill(request()->all(array_diff($eloquentVille->getFillable(), ['ch_vil_paysID'])));
     $eloquentVille->ch_vil_coord_X = $_POST['form_coord_X'];
     $eloquentVille->ch_vil_coord_Y = $_POST['form_coord_Y'];
     $eloquentVille->save();
 
     getErrorMessage('success', "Ville modifiée avec succès.");
 
-  $updateGoTo = DEF_URI_PATH . "back/ville_modifier.php";
-  appendQueryString($updateGoTo);
+  $updateGoTo = DEF_URI_PATH . 'back/ville_modifier.php?ville-ID=' . (int)$eloquentVille->ch_vil_ID;
   header(sprintf("Location: %s", $updateGoTo));
   exit;
 }
@@ -43,7 +42,12 @@ $ville = mysql_query($query_ville, $maconnexion);
 $row_ville = mysql_fetch_assoc($ville);
 $totalRows_ville = mysql_num_rows($ville);
 
+if(! $row_ville) {
+    abort(404);
+}
+
 $paysID = $row_ville['ch_vil_paysID'];
+requirePaysPermission($paysID);
 
 $thisVille = new Ville($_REQUEST['ville-ID']);
 
@@ -133,7 +137,7 @@ $User = mysql_query($query_User, $maconnexion);
 $row_User = mysql_fetch_assoc($User);
 $totalRows_User = mysql_num_rows($User);
 
-$_SESSION['last_work'] = "ville_modifier.php";
+$_SESSION['last_work'] = 'ville_modifier.php?ville-ID=' . (int)$row_ville['ch_vil_ID'];
 
 //Liste des joueurs pour choisir maire
 

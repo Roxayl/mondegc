@@ -7,6 +7,7 @@ namespace Roxayl\MondeGC\Http\Controllers;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Roxayl\MondeGC\Events\Organisation\MembershipChanged;
 use Roxayl\MondeGC\Models\Organisation;
 use Roxayl\MondeGC\Models\OrganisationMember;
@@ -22,16 +23,14 @@ class OrganisationMemberController extends Controller
     }
 
     /**
-     * @param  Request  $request
+     * @param  Pays  $pays
      * @param  Organisation  $organisation
      */
-    private function checkMemberAlreadyExists(Request $request, Organisation $organisation): void
+    private function checkMemberAlreadyExists(Pays $pays, Organisation $organisation): void
     {
-        $pays_id = $request->get('pays_id');
-
         // Vérifier si le membre existe déjà
         $memberAlreadyExists = (bool) $organisation->membersAll()
-            ->where('pays_id', '=', $pays_id)
+            ->where('pays_id', '=', $pays->ch_pay_id)
             ->get()
             ->count();
         if ($memberAlreadyExists) {
@@ -41,7 +40,7 @@ class OrganisationMemberController extends Controller
 
         // Empêche qu'un pays déjà membre d'une alliance en rejoigne une autre.
         if ($organisation->type === $organisation::TYPE_ALLIANCE) {
-            $alliance = Pays::find($pays_id)->alliance();
+            $alliance = $pays->alliance();
             if (! empty($alliance)) {
                 throw new \InvalidArgumentException('Ce pays ne peut pas rejoindre '
                     . "plusieurs alliances. Il est déjà membre de {$alliance->name}.");
@@ -57,6 +56,8 @@ class OrganisationMemberController extends Controller
      */
     public function join(int $organisationId): View
     {
+        abort_unless(auth()->check(), 403);
+
         $organisation = Organisation::with('members')->findOrFail($organisationId);
         $pays = auth()->user()->pays;
 
@@ -72,13 +73,18 @@ class OrganisationMemberController extends Controller
      */
     public function store(Request $request, int $organisationId): RedirectResponse
     {
-        $organisation = Organisation::query()->findOrFail($organisationId);
+        abort_unless(auth()->check(), 403);
 
-        $this->checkMemberAlreadyExists($request, $organisation);
+        $organisation = Organisation::query()->findOrFail($organisationId);
+        $pays = Pays::query()->findOrFail($request->input('pays_id'));
+
+        abort_unless(auth()->user()->ownsPays($pays), 403);
+
+        $this->checkMemberAlreadyExists($pays, $organisation);
 
         $data = [
             'organisation_id' => $organisationId,
-            'pays_id' => $request->get('pays_id'),
+            'pays_id' => $pays->ch_pay_id,
             'permissions' => Organisation::$permissions['pending'],
         ];
         $thisMember = OrganisationMember::create($data);
@@ -96,6 +102,9 @@ class OrganisationMemberController extends Controller
     public function invite(int $organisationId): View
     {
         $organisation = Organisation::with('members')->findOrFail($organisationId);
+
+        $this->authorize('administrate', $organisation);
+
         $pays = Pays::query()->where('ch_pay_publication', '=', Pays::$statut['active'])->get();
 
         return view('organisation.member.invite', compact(['organisation', 'pays']));
@@ -111,11 +120,13 @@ class OrganisationMemberController extends Controller
         $organisation = Organisation::query()->findOrFail($organisationId);
 
         $this->authorize('administrate', $organisation);
-        $this->checkMemberAlreadyExists($request, $organisation);
+
+        $pays = Pays::query()->findOrFail($request->input('pays_id'));
+        $this->checkMemberAlreadyExists($pays, $organisation);
 
         $data = [
             'organisation_id' => $organisationId,
-            'pays_id' => $request->get('pays_id'),
+            'pays_id' => $pays->ch_pay_id,
             'permissions' => Organisation::$permissions['invited'],
         ];
         /** @var OrganisationMember $thisMember */
@@ -156,10 +167,19 @@ class OrganisationMemberController extends Controller
 
         $this->authorize('update', $orgMember);
 
+        $allowedPermissions = [Organisation::$permissions['member']];
+        if ($orgMember->permissions !== Organisation::$permissions['invited']) {
+            $allowedPermissions[] = Organisation::$permissions['administrator'];
+        }
+
+        $validated = $request->validate([
+            'permissions' => ['required', 'integer', Rule::in($allowedPermissions)],
+        ]);
+
         $oldOrgMember = $orgMember->replicate();
 
         $orgMember->update([
-            'permissions' => $request->permissions,
+            'permissions' => (int) $validated['permissions'],
         ]);
 
         $orgMember->sendNotifications($oldOrgMember);

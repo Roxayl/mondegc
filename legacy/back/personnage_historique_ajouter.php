@@ -23,6 +23,8 @@ appendQueryString($editFormAction);
 $thisPays = new \GenCity\Monde\Pays($paysID);
 
 if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_fait_his")) {
+	requirePaysPermission($_POST['ch_his_paysID'] ?? 0);
+
 	if ($_POST['ch_his_periode'] == true) {
         $_POST['ch_his_date_fait2'] == NULL;
     }

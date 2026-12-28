@@ -27,13 +27,9 @@ class OrganisationMemberPolicy
             return false;
         }
 
-        // L'utilisateur peut accepter ou refuser une demande d'adhésion.
-        if (($orgMember->permissions === Organisation::$permissions['pending'] ||
-             $orgMember->permissions === Organisation::$permissions['invited'])
-            &&
-             $user->ownsPays($orgMember->pays)
-        ) {
-            return true;
+        // Seul le pays invité peut accepter une invitation.
+        if ($orgMember->permissions === Organisation::$permissions['invited']) {
+            return $user->ownsPays($orgMember->pays);
         }
 
         // On vérifie que l'utilisateur est administrateur de l'organisation concernée.
