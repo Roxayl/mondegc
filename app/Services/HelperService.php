@@ -61,7 +61,7 @@ class HelperService
      */
     public static function escapeJs(mixed $text): string
     {
-        return str_replace(["\\", "\r", "\n", "\u{2028}", "\u{2029}"], ['&#92;', ' ', ' ', ' ', ' '], e((string) $text));
+        return str_replace(['\\', "\r", "\n", "\u{2028}", "\u{2029}"], ['&#92;', ' ', ' ', ' ', ' '], e((string) $text));
     }
 
     /**
