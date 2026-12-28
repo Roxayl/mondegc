@@ -66,7 +66,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "notation")) {
   <input name="ch_not_temp_label" type="hidden" value="notation">
   <input name="ch_not_temp_date" type="hidden" value="<?php echo $now; ?>">
   <input name="ch_not_temp_juge" type="hidden" value="<?php echo $juge; ?>">
-  <input name="ch_not_temp_temperance_id" type="hidden" value="<?php echo $colname_temperance; ?>">
+  <input name="ch_not_temp_temperance_id" type="hidden" value="<?php echo e($colname_temperance) ?>">
   <div class="modal-header">
     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">�</button>
     <h3 id="myModalLabel"><?php echo $juges; ?>Quetionnaire de notation temp&eacute;rance : pays</h3>

@@ -23,7 +23,7 @@ $totalRows_liste_mon_cat2 = mysql_num_rows($liste_mon_cat2);
 $maxRows_classer_mon = 12;
 $pageNum_classer_mon = 0;
 if (isset($_GET['pageNum_classer_mon'])) {
-  $pageNum_classer_mon = $_GET['pageNum_classer_mon'];
+  $pageNum_classer_mon = (int) $_GET['pageNum_classer_mon'];
 }
 $startRow_classer_mon = $pageNum_classer_mon * $maxRows_classer_mon;
 
@@ -50,7 +50,7 @@ $classer_mon = mysql_query($query_limit_classer_mon, $maconnexion);
 $row_classer_mon = mysql_fetch_assoc($classer_mon);
 
 if (isset($_GET['totalRows_classer_mon'])) {
-  $totalRows_classer_mon = $_GET['totalRows_classer_mon'];
+  $totalRows_classer_mon = (int) $_GET['totalRows_classer_mon'];
 } else {
   $all_classer_mon = mysql_query($query_classer_mon);
   $totalRows_classer_mon = mysql_num_rows($all_classer_mon);
@@ -262,9 +262,9 @@ Eventy::action('display.beforeHeadClosingTag')
             $overlay_text = null;
             if($row_liste_mon_cat3) {
                 $overlay_text = '
-                <a href="#" rel="clickover" title="' . $row_liste_mon_cat3['ch_mon_cat_nom'] . '"
-                   data-placement="top" data-content="' . $row_liste_mon_cat3['ch_mon_cat_desc'] . '">' .
-                            $row_liste_mon_cat3['ch_mon_cat_nom'] . '
+                <a href="#" rel="clickover" title="' . e($row_liste_mon_cat3['ch_mon_cat_nom']) . '"
+                   data-placement="top" data-content="' . e($row_liste_mon_cat3['ch_mon_cat_desc']) . '">' .
+                            e($row_liste_mon_cat3['ch_mon_cat_nom']) . '
                 </a>';
             }
 

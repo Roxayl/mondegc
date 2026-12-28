@@ -18,6 +18,8 @@ $thisPays = new \GenCity\Monde\Pays($paysID);
 
 
 if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_fait_his")) {
+	requirePaysPermission($_POST['ch_his_paysID'] ?? 0);
+
 	if ($_POST['ch_his_periode'] == false) {
 $_POST['ch_his_date_fait2'] = NULL;
 }	
@@ -44,7 +46,7 @@ $_POST['ch_his_date_fait2'] = NULL;
   getErrorMessage('success', __s($_POST['ch_his_nom']) . " a été ajouté comme fait historique" .
     " avec succès.");
 
-  $insertGoTo = DEF_URI_PATH . "back/page_pays_back.php?paysID=" . $_POST['ch_his_paysID'] . '#faits-historiques';
+  $insertGoTo = DEF_URI_PATH . "back/page_pays_back.php?paysID=" . (int)$_POST['ch_his_paysID'] . '#faits-historiques';
   appendQueryString($insertGoTo);
   header(sprintf("Location: %s", $insertGoTo));
  exit;
@@ -123,7 +125,7 @@ Eventy::action('display.beforeHeadClosingTag')
         <button class="btn btn-danger" type="submit" title="page de gestion du profil"><i class="icon-user-white"></i> Profil du dirigeant</button>
       </form>
       <form class="pull-right" action="<?= DEF_URI_PATH ?>back/page_pays_back.php" method="post">
-        <input name="paysID" type="hidden" value="<?php echo $paysID; ?>">
+        <input name="paysID" type="hidden" value="<?= e($paysID) ?>">
         <button class="btn btn-danger" type="submit" title="page de gestion du pays"><i class="icon-pays-small-white"></i> Modifier le pays</button>
       </form>
       <?php }?>
@@ -140,7 +142,7 @@ Eventy::action('display.beforeHeadClosingTag')
           <button type="button" class="close" data-dismiss="alert">&times;</button>
           Ce formulaire contient les informations qui seront affich&eacute;es sur la page consacr&eacute;e &agrave; un fait historique. Les faits historiques construisent l'histoire de votre pays. Veillez a ce qu'elle soit coh&eacute;rente avec les pays qui vous entourent. La gestion de l'histoire du Monde GC est confi&eacute;e au <a href="../histoire.php" title="lien vers la page consacr&eacute;e au Comité">Comité d'Histoire</a>.</div>
         <!-- Bouton cach�s -->
-        <input name="ch_his_paysID" type="hidden" value="<?php echo $paysID; ?>" >
+        <input name="ch_his_paysID" type="hidden" value="<?= e($paysID) ?>" >
         <input name="ch_his_label" type="hidden" value="fait_histo">
         <input name="ch_his_personnage" type="hidden" value="1">
         <input name="ch_his_profession" type="hidden" value="">

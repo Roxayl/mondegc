@@ -5,7 +5,7 @@ use Roxayl\MondeGC\Models\Infrastructure;
 $maxRows_LastCommunique = 20;
 $pageNum_LastCommunique = 0;
 if (isset($_GET['pageNum_LastCommunique'])) {
-  $pageNum_LastCommunique = $_GET['pageNum_LastCommunique'];
+  $pageNum_LastCommunique = (int) $_GET['pageNum_LastCommunique'];
 }
 $startRow_LastCommunique = $pageNum_LastCommunique * $maxRows_LastCommunique;
 
@@ -115,7 +115,7 @@ JOIN roleplay ON roleplay.id = chapters.roleplay_id
 WHERE chapters.deleted_at IS NULL AND roleplay.deleted_at IS NULL
 ORDER BY date DESC";
 if (isset($_GET['totalRows_LastCommunique'])) {
-  $totalRows_LastCommunique = $_GET['totalRows_LastCommunique'];
+  $totalRows_LastCommunique = (int) $_GET['totalRows_LastCommunique'];
   $query_limit_LastCommunique = sprintf("%s LIMIT %d, %d", $query_LastCommunique, $startRow_LastCommunique, $maxRows_LastCommunique);
   $LastCommunique = mysql_query($query_limit_LastCommunique, $maconnexion);
 } else {

@@ -40,7 +40,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_delete"
                                             "car vous n'êtes que le seul dirigeant.");
     } else {
         $thisPays->removeLeader($thisUser);
-        getErrorMessage('success', "L'accès de {$thisUser->ch_use_login} a été supprimé.");
+        getErrorMessage('success', "L'accès de " . e($thisUser->ch_use_login) . " a été supprimé.");
     }
 
     $adresse = DEF_URI_PATH . 'back/page_pays_back.php?paysID=' . $result_users_pays['ID_pays'] . '#dirigeants';
@@ -55,11 +55,11 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_delete"
 <form action="<?= e($editFormAction) ?>" name="pays_leader_edit" method="POST" class="form-horizontal" id="pays_leader_delete">
   <div class="modal-header">
     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-    <h3 id="myModalLabel">Confirmer la suppression des accès de <?= $thisUser->ch_use_login ?></h3>
-        <h4><?= $thisPays->ch_pay_nom ?></h4>
+    <h3 id="myModalLabel">Confirmer la suppression des accès de <?= e($thisUser->ch_use_login) ?></h3>
+        <h4><?= e($thisPays->ch_pay_nom) ?></h4>
   </div>
   <div class="modal-body">
-      Supprimer l'accès de <?= $thisUser->ch_use_login ?> à votre pays ?
+      Supprimer l'accès de <?= e($thisUser->ch_use_login) ?> à votre pays ?
   </div>
   <div class="modal-footer">
     <button class="btn" data-dismiss="modal" aria-hidden="true">Fermer</button>

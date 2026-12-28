@@ -22,7 +22,11 @@ if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "new_user")) {
     $login = $_POST['ch_use_prov_login']; // Déclaration du login.
     $clef = $_POST['ch_use_prov_clef']; // Déclaration de la clef d'activation.
     $paysID = $_POST['ch_use_prov_paysID']; // Déclaration de l'emplacement.
-    $ch_use_prov_statut = $_POST['ch_use_prov_statut']; // Déclaration de l'adresse de destination.
+    $ch_use_prov_statut = (int) $_POST['ch_use_prov_statut'];
+
+    if($ch_use_prov_statut > (int) $_SESSION['userObject']->get('ch_use_statut')) {
+        abort(403);
+    }
 
     $insertSQL = sprintf("INSERT INTO users_provisoire (ch_use_prov_login, ch_use_prov_clef, ch_use_prov_mail, ch_use_prov_paysID, ch_use_prov_statut) VALUES (%s, %s, %s, %s, %s)",
         escape_sql($login, "text"),

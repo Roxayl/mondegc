@@ -63,7 +63,7 @@ if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "modifier_feature"))
 
 
 $bounds = "0,0";
-if (isset($_GET['bounds'])) {
+if (preg_match('/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/D', (string) ($_GET['bounds'] ?? ''))) {
 	$bounds = $_GET['bounds'];
 }
 

@@ -43,7 +43,7 @@ $totalRows_institut = mysql_num_rows($institut);
 $maxRows_liste_fait_cat = 10;
 $pageNum_liste_fait_cat = 0;
 if (isset($_GET['pageNum_liste_fait_cat'])) {
-  $pageNum_liste_fait_cat = $_GET['pageNum_liste_fait_cat'];
+  $pageNum_liste_fait_cat = (int) $_GET['pageNum_liste_fait_cat'];
 }
 $startRow_liste_fait_cat = $pageNum_liste_fait_cat * $maxRows_liste_fait_cat;
 
@@ -54,7 +54,7 @@ $liste_fait_cat = mysql_query($query_limit_liste_fait_cat, $maconnexion);
 $row_liste_fait_cat = mysql_fetch_assoc($liste_fait_cat);
 
 if (isset($_GET['totalRows_liste_fait_cat'])) {
-  $totalRows_liste_fait_cat = $_GET['totalRows_liste_fait_cat'];
+  $totalRows_liste_fait_cat = (int) $_GET['totalRows_liste_fait_cat'];
 } else {
   $all_liste_fait_cat = mysql_query($query_liste_fait_cat);
   $totalRows_liste_fait_cat = mysql_num_rows($all_liste_fait_cat);
@@ -90,7 +90,7 @@ $totalRows_liste_fait_cat2 = mysql_num_rows($liste_fait_cat2);
 $maxRows_classer_fait_his = 10;
 $pageNum_classer_fait_his = 0;
 if (isset($_GET['pageNum_classer_fait_his'])) {
-  $pageNum_classer_fait_his = $_GET['pageNum_classer_fait_his'];
+  $pageNum_classer_fait_his = (int) $_GET['pageNum_classer_fait_his'];
 }
 $startRow_classer_fait_his = $pageNum_classer_fait_his * $maxRows_classer_fait_his;
 
@@ -115,7 +115,7 @@ $classer_fait_his = mysql_query($query_limit_classer_fait_his, $maconnexion);
 $row_classer_fait_his = mysql_fetch_assoc($classer_fait_his);
 
 if (isset($_GET['totalRows_classer_fait_his'])) {
-  $totalRows_classer_fait_his = $_GET['totalRows_classer_fait_his'];
+  $totalRows_classer_fait_his = (int) $_GET['totalRows_classer_fait_his'];
 } else {
   $all_classer_fait_his = mysql_query($query_classer_fait_his);
   $totalRows_classer_fait_his = mysql_num_rows($all_classer_fait_his);
@@ -492,7 +492,7 @@ $totalRows_liste_fait_cat3 = mysql_num_rows($liste_fait_cat3);
   <p>&nbsp;</p>
   <!-- Boutons Ajouter element dans la catégorie -->
   <?php if (($colname_classer_fait_his != NULL) AND ($colname_classer_fait_his != "") AND ($row_liste_fait_restants['nb_faits_restants']) ) { // affiche bouton ajouter si une categorie est choisie ?>
-  <a class="btn btn-primary btn-margin-left" href="../php/histoire-ajouter-fait-dans-categorie-modal.php?fai_catID=<?php echo $colname_classer_fait_his; ?>" data-toggle="modal" data-target="#Modal-Monument" title="Ajouter un fait historique dans cette cat&eacute;gorie">ajouter un &eacute;l&eacute;ment dans cette catégorie</a>
+  <a class="btn btn-primary btn-margin-left" href="../php/histoire-ajouter-fait-dans-categorie-modal.php?fai_catID=<?php echo e($colname_classer_fait_his) ?>" data-toggle="modal" data-target="#Modal-Monument" title="Ajouter un fait historique dans cette cat&eacute;gorie">ajouter un &eacute;l&eacute;ment dans cette catégorie</a>
   <?php } else { ?>
   <a class="btn btn-primary btn-margin-left disabled">ajouter un &eacute;l&eacute;ment dans cette catégorie</a>
   <?php }?>

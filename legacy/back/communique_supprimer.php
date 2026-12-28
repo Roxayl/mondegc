@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Support\Facades\Gate;
+use Roxayl\MondeGC\Models\Communique;
+use Roxayl\MondeGC\Services\HelperService;
+
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
 
@@ -12,7 +16,7 @@ if(!isset($_SESSION['userObject'])) {
 // suppression du communiqué
 
 if ((isset($_POST['communique-ID'])) && ($_POST['communique-ID'] != "")) {
-  requireCommuniquePermission($_POST['communique-ID']);
+  Gate::authorize('delete', Communique::query()->findOrFail($_POST['communique-ID']));
 
   $deleteSQL = sprintf("DELETE FROM communiques WHERE ch_com_ID=%s",
                        escape_sql($_POST['communique-ID'], "int"));
@@ -47,7 +51,7 @@ if ((isset($_POST['communique-ID'])) && ($_POST['communique-ID'] != "")) {
 <link rel="apple-touch-icon-precomposed" href="../assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
-	background-image: url("<?php echo e($_SESSION['fond_ecran']) ?>");
+	background-image: url("<?php echo HelperService::cssUrl($_SESSION['fond_ecran']) ?>");
 }
 </style>
 

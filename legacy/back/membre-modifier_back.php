@@ -59,6 +59,9 @@ if((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "ProfilUser")) {
     if(! $isModerator && ! $isSelf) {
         abort(403);
     }
+    if(! $isSelf && (int) $row_targetUser['ch_use_statut'] > $currentUserStatut) {
+        abort(403);
+    }
 
     $salt = config('legacy.salt');
 

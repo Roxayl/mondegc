@@ -129,7 +129,7 @@ class Roleplay extends Model implements Searchable, Enable
             $this,
             $this->name,
             $context,
-            Str::limit($this->description, 150),
+            Str::limit(strip_tags((string) $this->description), 150),
             route('roleplay.index', $this)
         );
     }

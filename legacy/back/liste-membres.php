@@ -36,7 +36,7 @@ $listemembres = mysql_query($query_limit_listemembres, $maconnexion);
 $row_listemembres = mysql_fetch_assoc($listemembres);
 
 if (isset($_GET['totalRows_listemembres'])) {
-  $totalRows_listemembres = $_GET['totalRows_listemembres'];
+  $totalRows_listemembres = (int) $_GET['totalRows_listemembres'];
 } else {
   $all_listemembres = mysql_query($query_listemembres);
   $totalRows_listemembres = mysql_num_rows($all_listemembres);

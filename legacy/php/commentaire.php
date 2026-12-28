@@ -146,13 +146,8 @@ $queryString_commentaire = sprintf("&totalRows_commentaire=%d%s", $totalRows_com
         <!-- Bouton cachés -->
         <?php 
 				  $now= date("Y-m-d G:i:s");?>
-        <input name="ch_com_label" type="hidden" value="communique">
         <input name="ch_com_categorie" type="hidden" value="<?php echo $ch_com_categorie ?>">
-        <input name="ch_com_element_id" type="hidden" value="<?php echo $ch_com_element_id ?>">
-        <input name="ch_com_user_id" type="hidden" value="<?php echo $_SESSION['user_ID'] ?>">
-        <input name="ch_com_date" type="hidden" value="<?php echo $now; ?>">
-        <input name="ch_com_date_mis_jour" type="hidden" value="<?php echo $now; ?>">
-        <input name="ch_com_statut" type="hidden" value="1">
+        <input name="ch_com_element_id" type="hidden" value="<?= e($ch_com_element_id) ?>">
         <!-- Contenu -->
         <textarea rows="15" name="ch_com_contenu" class="wysiwyg" id="ch_com_contenu"></textarea>
         <button type="submit" style="margin-top: -4em" class="btn btn-primary btn-margin-left">Envoyer</button>

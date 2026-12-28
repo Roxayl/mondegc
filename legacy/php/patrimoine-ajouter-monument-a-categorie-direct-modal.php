@@ -2,6 +2,7 @@
 
 use Roxayl\MondeGC\Events\Patrimoine\PatrimoineCategorized;
 use Roxayl\MondeGC\Models\Patrimoine;
+use Roxayl\MondeGC\Services\HelperService;
 
 header('Content-Type: text/html; charset=utf-8');
 
@@ -63,12 +64,17 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout-mon_categorie
 
     getErrorMessage('success', "Quête catégorisée avec succès !", true);
 
-    header('Location: ' . $_POST['previous_url']);
+    $previousUrl = (string) ($_POST['previous_url'] ?? '');
+    if (! preg_match('#^https?://#i', $previousUrl) || str_contains($previousUrl, '\\')
+        || parse_url($previousUrl, PHP_URL_HOST) !== request()->getHost()) {
+        $previousUrl = url('index.php');
+    }
+    header('Location: ' . $previousUrl);
     exit;
 }
 
 //requete monument
-$query_liste_mon_cat = sprintf("SELECT ch_pat_id, ch_pat_nom, ch_pat_statut FROM patrimoine WHERE ch_pat_id = %s", escape_sql($mon_ID, ""));
+$query_liste_mon_cat = sprintf("SELECT ch_pat_id, ch_pat_nom, ch_pat_statut FROM patrimoine WHERE ch_pat_id = %s", escape_sql($mon_ID, "int"));
 $liste_mon_cat = mysql_query($query_liste_mon_cat, $maconnexion);
 $this_mon_cat = mysql_fetch_assoc($liste_mon_cat);
 
@@ -174,7 +180,7 @@ while($row_monument_dispatch = mysql_fetch_assoc($sql_current_monument_dispatch)
     <ul  class="listes">
     <?php do { ?>
         <?php if($row_mon_cat['ch_mon_cat_statut'] == $this_mon_cat['ch_pat_statut']) { ?>
-            <li class="row-fluid" style="display: flex; margin-top: 0px; background-size: cover; background-image: url('<?= __s($row_mon_cat['bg_image_url']) ?>');">
+            <li class="row-fluid" style="display: flex; margin-top: 0px; background-size: cover; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat['bg_image_url'])) ?>');">
             <label for="ch_disp_cat_id_<?= e($row_mon_cat['ch_mon_cat_ID']) ?>"
                style="display: inline-block; text-decoration: <?php if ($row_mon_cat['ch_mon_cat_ID'] == in_array($row_mon_cat['ch_mon_cat_ID'], $current_cat_list) ? 'checked' : '' ) { ?>line-through<?php } else { ?><?php }?>;">
             <img src="<?php echo e($row_mon_cat['ch_mon_cat_icon']); ?>" alt="icone <?php echo e($row_mon_cat['ch_mon_cat_nom']); ?>" style="height: 15px;"> <strong><?= e($row_mon_cat['ch_mon_cat_nom']) ?></strong>, <?= e($row_mon_cat['ch_mon_cat_desc']) ?></label>
@@ -202,7 +208,7 @@ while($row_monument_dispatch = mysql_fetch_assoc($sql_current_monument_dispatch)
     <ul  class="listes">
     <?php do { ?>
         <?php if($row_mon_cat_a['ch_mon_cat_statut'] == $this_mon_cat['ch_pat_statut']) { ?>
-            <li class="row-fluid" style="display: flex; margin-top: 0px; background-size: cover; background-image: url('<?= __s($row_mon_cat_a['bg_image_url']) ?>');">
+            <li class="row-fluid" style="display: flex; margin-top: 0px; background-size: cover; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_a['bg_image_url'])) ?>');">
             <label for="ch_disp_cat_id_<?= e($row_mon_cat_a['ch_mon_cat_ID']) ?>"
                style="display: inline-block; text-decoration: <?php if ($row_mon_cat_a['ch_mon_cat_ID'] == in_array($row_mon_cat_a['ch_mon_cat_ID'], $current_cat_list) ? 'checked' : '' ) { ?>line-through<?php } else { ?><?php }?>;">
             <img src="<?php echo e($row_mon_cat_a['ch_mon_cat_icon']); ?>" alt="icone <?php echo e($row_mon_cat_a['ch_mon_cat_nom']); ?>" style="height: 15px;"> <strong><?= e($row_mon_cat_a['ch_mon_cat_nom']) ?></strong>, <?= e($row_mon_cat_a['ch_mon_cat_desc']) ?></label>
@@ -229,7 +235,7 @@ while($row_monument_dispatch = mysql_fetch_assoc($sql_current_monument_dispatch)
     <ul  class="listes">
     <?php do { ?>
         <?php if($row_mon_cat_b['ch_mon_cat_statut'] == $this_mon_cat['ch_pat_statut']) { ?>
-            <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= __s($row_mon_cat_b['bg_image_url']) ?>');">
+            <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_b['bg_image_url'])) ?>');">
             <label for="ch_disp_cat_id_<?= e($row_mon_cat_b['ch_mon_cat_ID']) ?>"
                style="display: inline-block; text-decoration: <?php if ($row_mon_cat_b['ch_mon_cat_ID'] == in_array($row_mon_cat_b['ch_mon_cat_ID'], $current_cat_list) ? 'checked' : '' ) { ?>line-through<?php } else { ?><?php }?>;">
             <img src="<?php echo e($row_mon_cat_b['ch_mon_cat_icon']); ?>" alt="icone <?php echo e($row_mon_cat_b['ch_mon_cat_nom']); ?>" style="height: 15px;"> <strong><?= e($row_mon_cat_b['ch_mon_cat_nom']) ?></strong>, <?= e($row_mon_cat_b['ch_mon_cat_desc']) ?></label>
@@ -256,7 +262,7 @@ while($row_monument_dispatch = mysql_fetch_assoc($sql_current_monument_dispatch)
     <ul  class="listes">
     <?php do { ?>
         <?php if($row_mon_cat_c['ch_mon_cat_statut'] == $this_mon_cat['ch_pat_statut']) { ?>
-            <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= __s($row_mon_cat_c['bg_image_url']) ?>');">
+            <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_c['bg_image_url'])) ?>');">
             <label for="ch_disp_cat_id_<?= e($row_mon_cat_c['ch_mon_cat_ID']) ?>"
                style="display: inline-block; text-decoration: <?php if ($row_mon_cat_c['ch_mon_cat_ID'] == in_array($row_mon_cat_c['ch_mon_cat_ID'], $current_cat_list) ? 'checked' : '' ) { ?>line-through<?php } else { ?><?php }?>;">
             <img src="<?php echo e($row_mon_cat_c['ch_mon_cat_icon']); ?>" alt="icone <?php echo e($row_mon_cat_c['ch_mon_cat_nom']); ?>" style="height: 15px;"> <strong><?= e($row_mon_cat_c['ch_mon_cat_nom']) ?></strong>, <?= e($row_mon_cat_c['ch_mon_cat_desc']) ?></label>
@@ -283,7 +289,7 @@ while($row_monument_dispatch = mysql_fetch_assoc($sql_current_monument_dispatch)
             <ul  class="listes">
             <?php do { ?>
                 <?php if($row_mon_cat_d['ch_mon_cat_statut'] == $this_mon_cat['ch_pat_statut']) { ?>
-                <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= __s($row_mon_cat_d['bg_image_url']) ?>');">
+                <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_d['bg_image_url'])) ?>');">
                    <label for="ch_disp_cat_id_<?= e($row_mon_cat_d['ch_mon_cat_ID']) ?>"
                     style="display: inline-block; text-decoration: <?php if ($row_mon_cat_d['ch_mon_cat_ID'] == in_array($row_mon_cat_d['ch_mon_cat_ID'], $current_cat_list) ? 'checked' : '' ) { ?>line-through<?php } else { ?><?php }?>;">
                    <img src="<?php echo e($row_mon_cat_d['ch_mon_cat_icon']); ?>" alt="icone <?php echo e($row_mon_cat_d['ch_mon_cat_nom']); ?>" style="height: 15px;"> <strong><?= e($row_mon_cat_d['ch_mon_cat_nom']) ?></strong>, <?= e($row_mon_cat_d['ch_mon_cat_desc']) ?></label>
@@ -310,7 +316,7 @@ while($row_monument_dispatch = mysql_fetch_assoc($sql_current_monument_dispatch)
             <ul  class="listes">
             <?php do { ?>
                 <?php if($row_mon_cat_e['ch_mon_cat_statut'] == $this_mon_cat['ch_pat_statut']) { ?>
-                <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= __s($row_mon_cat_e['bg_image_url']) ?>');">
+                <li class="row-fluid" style="margin-top: 0px; background-size: cover; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_e['bg_image_url'])) ?>');">
                    <label for="ch_disp_cat_id_<?= e($row_mon_cat_e['ch_mon_cat_ID']) ?>"
                     style="display: inline-block; text-decoration: <?php if ($row_mon_cat_e['ch_mon_cat_ID'] == in_array($row_mon_cat_e['ch_mon_cat_ID'], $current_cat_list) ? 'checked' : '' ) { ?>line-through<?php } else { ?><?php }?>;">
                    <img src="<?php echo e($row_mon_cat_e['ch_mon_cat_icon']); ?>" alt="icone <?php echo e($row_mon_cat_e['ch_mon_cat_nom']); ?>" style="height: 15px;"> <strong><?= e($row_mon_cat_e['ch_mon_cat_nom']) ?></strong>, <?= e($row_mon_cat_e['ch_mon_cat_desc']) ?></label>

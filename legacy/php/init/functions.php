@@ -32,6 +32,7 @@ function escape_sql(mixed $value, string $type = "text", mixed $definedValue = "
             break;
 
         case "double":
+        case "decimal":
             $value = mysql_real_escape_string($value);
             $value = ($value != "") ? doubleval($value) : "NULL";
             break;
@@ -59,6 +60,9 @@ function escape_sql(mixed $value, string $type = "text", mixed $definedValue = "
                 throw new InvalidArgumentException("La position de la clause ORDER BY doit être ASC ou DESC.");
             }
             break;
+
+        default:
+            throw new InvalidArgumentException("Type d'échappement SQL inconnu : '$type'.");
     }
 
     return $value;
@@ -1412,44 +1416,6 @@ function villePaysId(mixed $villeId): ?int
         'SELECT ch_vil_paysID FROM villes WHERE ch_vil_ID = %s', escape_sql($villeId, 'int'))));
 
     return $ville ? (int) $ville['ch_vil_paysID'] : null;
-}
-
-
-/**
- * Interrompt la requête si le membre connecté ne peut pas gérer un communiqué. Sont autorisés son
- * auteur, les dirigeants du pays auquel il est rattaché, et la modération.
- *
- * @param mixed $communiqueId Identifiant du communiqué.
- * @return void
- */
-function requireCommuniquePermission(mixed $communiqueId): void
-{
-    if(! isset($_SESSION['userObject'])) {
-        abort(403);
-    }
-
-    $communique = mysql_fetch_assoc(mysql_query(sprintf(
-        'SELECT * FROM communiques WHERE ch_com_ID = %s', escape_sql($communiqueId, 'int'))));
-
-    if(! $communique) {
-        abort(404);
-    }
-
-    $user = $_SESSION['userObject'];
-
-    if($user->minStatus('OCGC')
-       || (int) $communique['ch_com_user_id'] === (int) $user->get('ch_use_id')) {
-        return;
-    }
-
-    if(! empty($communique['ch_com_pays_id'])) {
-        $pays = new \GenCity\Monde\Pays((int) $communique['ch_com_pays_id']);
-        if($pays->getUserPermission($user) >= \GenCity\Monde\Pays::$permissions['codirigeant']) {
-            return;
-        }
-    }
-
-    abort(403);
 }
 
 

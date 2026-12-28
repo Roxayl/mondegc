@@ -40,6 +40,8 @@ class PaysController extends Controller
         PaysSubdivisionManager $subdivisionManager,
         Pays $pays,
     ): RedirectResponse {
+        $this->authorize('update', $pays);
+
         $enable = $request->get('enable');
 
         if ($enable) {

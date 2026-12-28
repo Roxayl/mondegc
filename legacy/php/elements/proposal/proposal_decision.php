@@ -8,7 +8,7 @@ foreach($data['decisionData'] as $data) {
     ?>
 
     <span style="color: <?= $data['color'] ?>;">
-        <?= $data['intitule'] ?>
+        <?= e($data['intitule']) ?>
     </span>
     <br>
 

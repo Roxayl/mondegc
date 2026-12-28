@@ -1,5 +1,7 @@
 <?php
 
+use Roxayl\MondeGC\Services\HelperService;
+
 // Connexion BDD Pays pour afficher markers des pays
 
 $query_MarkerPays = "SELECT ch_pay_id, ch_pay_continent, ch_pay_emplacement, ch_pay_nom, ch_pay_lien_imgheader, ch_pay_lien_imgdrapeau, ch_pay_mis_jour, ch_use_lien_imgpersonnage, Sum(villes.ch_vil_population) AS ch_pay_population, Count(villes.ch_vil_ID) AS ch_pay_nbvilles FROM pays LEFT JOIN villes ON ch_pay_id = ch_vil_paysID AND ch_vil_capitale != 3 LEFT JOIN users ON pays.ch_pay_id = users.ch_use_paysID WHERE ch_pay_publication = 1 GROUP BY ch_pay_id ORDER BY ch_pay_nom ASC";
@@ -104,7 +106,7 @@ if (preg_match("#^http://www.generation-city.com/monde/userfiles/#", $row_Marker
 					} ?>
 		var x = '<?php echo $x; ?>' ;
 		var y = '<?php echo $y; ?>' ;  
-		var urlicon ='<?= e($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>'
+		var urlicon ='<?= HelperService::escapeJs($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>'
             //anchored popup thin long fixed contents autosize closebox overflow
             ll = new OpenLayers.LonLat(x,y);
             addMarker(ll, urlicon, popupClass);

@@ -1,3 +1,4 @@
+@inject('helperService', 'Roxayl\MondeGC\Services\HelperService')
 
 @section('body_attributes') data-spy="scroll" data-target=".bs-docs-sidebar" data-offset="140" @endsection
 
@@ -5,7 +6,7 @@
 <style>
     .jumbotron {
         @if(!empty($organisation->flag))
-            background-image: url('{{$organisation->flag}}');
+            background-image: url('{!! $helperService::cssUrl($organisation->flag) !!}');
         @else
             background: linear-gradient(to right, #f80000 0%,#d000dd 72%);
             background-size: 200%;

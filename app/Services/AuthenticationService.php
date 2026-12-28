@@ -44,7 +44,10 @@ class AuthenticationService
     {
         // Uniquement sur un changement d'utilisateur : cette méthode est aussi appelée à chaque
         // page pour ré-hydrater la session depuis le cookie persistant.
-        if ((int) ($_SESSION['user_ID'] ?? 0) !== (int) $user->ch_use_id) {
+        $legacyUserChanged = (int) ($_SESSION['user_ID'] ?? 0) !== (int) $user->ch_use_id;
+        $userChanged = $legacyUserChanged || (int) auth()->id() !== (int) $user->ch_use_id;
+
+        if ($legacyUserChanged) {
             $this->regenerateSessionId();
         }
 
@@ -67,8 +70,11 @@ class AuthenticationService
 
         // Se connecter à l'application Laravel.
         auth()->login($user);
-        // Réinitialiser le jeton CSRF.
-        session()->regenerateToken();
+
+        if ($userChanged) {
+            // Réinitialiser le jeton CSRF.
+            session()->regenerateToken();
+        }
     }
 
     /**

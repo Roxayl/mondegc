@@ -5,7 +5,7 @@
 $maxRows_Liste_communiques = 10;
 $pageNum_Liste_communiques = 0;
 if (isset($_GET['pageNum_Liste_communiques'])) {
-  $pageNum_Liste_communiques = $_GET['pageNum_Liste_communiques'];
+  $pageNum_Liste_communiques = (int) $_GET['pageNum_Liste_communiques'];
 }
 $startRow_Liste_communiques = $pageNum_Liste_communiques * $maxRows_Liste_communiques;
 
@@ -16,7 +16,7 @@ $Liste_communiques = mysql_query($query_limit_Liste_communiques, $maconnexion);
 $row_Liste_communiques = mysql_fetch_assoc($Liste_communiques);
 
 if (isset($_GET['totalRows_Liste_communiques'])) {
-  $totalRows_Liste_communiques = $_GET['totalRows_Liste_communiques'];
+  $totalRows_Liste_communiques = (int) $_GET['totalRows_Liste_communiques'];
 } else {
   $all_Liste_communiques = mysql_query($query_Liste_communiques);
   $totalRows_Liste_communiques = mysql_num_rows($all_Liste_communiques);
@@ -63,14 +63,14 @@ $queryString_Liste_communiques = sprintf("&totalRows_Liste_communiques=%d%s", $t
                 </td>
                 <td><form action="communique_modifier.php" method="post">
                     <?php if(isset($colname_paysID)): ?>
-                      <input name="paysID" type="hidden" value="<?php echo $colname_paysID; ?>">
+                      <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
                     <?php endif; ?>
-                    <input name="userID" type="hidden" value="<?php echo $userID; ?>">
+                    <input name="userID" type="hidden" value="<?php echo e($userID) ?>">
                     <input name="com_id" type="hidden" value="<?= e($row_Liste_communiques['ch_com_ID']) ?>">
                     <button class="btn btn-primary" type="submit" title="modifier le communiqu&eacute;"><i class="icon-pencil icon-white"></i></button>
                   </form></td>
                 <td><form action="communique_confirmation_supprimer.php" method="post">
-                    <input name="userID" type="hidden" value="<?php echo $userID; ?>">
+                    <input name="userID" type="hidden" value="<?php echo e($userID) ?>">
                     <input name="communique_ID" type="hidden" value="<?= e($row_Liste_communiques['ch_com_ID']) ?>">
                     <button class="btn btn-danger" type="submit" title="supprimer le communiqu&eacute;"><i class="icon-trash icon-white"></i></button>
                   </form></td>
@@ -90,11 +90,11 @@ $queryString_Liste_communiques = sprintf("&totalRows_Liste_communiques=%d%s", $t
                 <!-- ajouter un commentaire -->
                 <form action="communique_ajouter.php" method="post">
                 <?php if(isset($colname_paysID)): ?>
-                  <input name="paysID" type="hidden" value="<?php echo $colname_paysID; ?>">
+                  <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
                 <?php endif; ?>
-                  <input name="userID" type="hidden" value="<?php echo $userID; ?>">
-                  <input name="cat" type="hidden" value="<?php echo $com_cat; ?>">
-                  <input name="com_element_id" type="hidden" value="<?php echo $com_element_id; ?>">
+                  <input name="userID" type="hidden" value="<?php echo e($userID) ?>">
+                  <input name="cat" type="hidden" value="<?php echo e($com_cat) ?>">
+                  <input name="com_element_id" type="hidden" value="<?php echo e($com_element_id) ?>">
                   <button class="btn btn-primary" type="submit">Ajouter un communiqu&eacute;</button>
                 </form></td>
             </tr>
@@ -103,11 +103,11 @@ $queryString_Liste_communiques = sprintf("&totalRows_Liste_communiques=%d%s", $t
         <?php } else { ?>
         <form action="communique_ajouter.php" method="post">
                 <?php if(isset($colname_paysID)): ?>
-                  <input name="paysID" type="hidden" value="<?php echo $colname_paysID; ?>">
+                  <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
                 <?php endif; ?>
-                 <input name="userID" type="hidden" value="<?php echo $userID; ?>">
-                  <input name="cat" type="hidden" value="<?php echo $com_cat; ?>">
-          <input name="com_element_id" type="hidden" value="<?php echo $com_element_id; ?>">
+                 <input name="userID" type="hidden" value="<?php echo e($userID) ?>">
+                  <input name="cat" type="hidden" value="<?php echo e($com_cat) ?>">
+          <input name="com_element_id" type="hidden" value="<?php echo e($com_element_id) ?>">
           <button class="btn btn-primary btn-margin-left" type="submit">Ajouter un communiqu&eacute;</button>
         </form>
         <?php } ?>

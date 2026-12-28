@@ -26,7 +26,7 @@ if(isset($_GET['group_id'])) {
 $maxRows_liste_infra_officielles = 10;
 $pageNum_liste_infra_officielles = 0;
 if (isset($_GET['pageNum_liste_infra_officielles'])) {
-  $pageNum_liste_infra_officielles = $_GET['pageNum_liste_infra_officielles'];
+  $pageNum_liste_infra_officielles = (int) $_GET['pageNum_liste_infra_officielles'];
 }
 $startRow_liste_infra_officielles = $pageNum_liste_infra_officielles * $maxRows_liste_infra_officielles;
 
@@ -50,7 +50,7 @@ $liste_infra_officielles = mysql_query($query_limit_liste_infra_officielles, $ma
 $row_liste_infra_officielles = mysql_fetch_assoc($liste_infra_officielles);
 
 if (isset($_GET['totalRows_liste_infra_officielles'])) {
-  $totalRows_liste_infra_officielles = $_GET['totalRows_liste_infra_officielles'];
+  $totalRows_liste_infra_officielles = (int) $_GET['totalRows_liste_infra_officielles'];
 } else {
   $all_liste_infra_officielles = mysql_query($query_liste_infra_officielles);
   $totalRows_liste_infra_officielles = mysql_num_rows($all_liste_infra_officielles);

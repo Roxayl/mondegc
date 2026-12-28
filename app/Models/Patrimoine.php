@@ -135,7 +135,7 @@ class Patrimoine extends Model implements Influencable, Searchable
         $context = null;
         if (! is_null($this->ville)) {
             $context = 'Quête basée dans la ville <a href="page-pays.php?ch_pay_id='
-                . $this->ch_pat_villeID . '">' . $this->ville->ch_vil_nom . '</a>';
+                . $this->ch_pat_villeID . '">' . e($this->ville->ch_vil_nom) . '</a>';
         }
 
         return new SearchResult(

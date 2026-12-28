@@ -16,7 +16,7 @@ if(isset($_POST['proposal_debate_edit'])) {
     $proposalDebate->set($_POST['proposal_debate_edit']);
     $formValidate = $proposalDebate->validate();
     if(count($formValidate) > 0) {
-        getErrorMessage('error', $formValidate);
+        getErrorMessage('error', array_column($formValidate, 'errorMessage'));
     } else {
         $formProposal->update();
         getErrorMessage('success', "Les liens ont été modifiés avec succès !");

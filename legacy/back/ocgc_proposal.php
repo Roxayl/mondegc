@@ -1,5 +1,8 @@
 <?php
 
+use GenCity\Monde\Pays;
+use GenCity\Proposal\Vote;
+
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/log.php');
 
@@ -38,10 +41,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if(isset($_POST['voteCast'])) {
 
-        $postVoteModel = new \GenCity\Proposal\Vote($_POST['voteCast']['id']);
+        $postVoteModel = new Vote((int)($_POST['voteCast']['id'] ?? 0));
 
-        $postVoteModel->set('reponse_choisie', $_POST['voteCast']['reponse_choisie']);
-        $voteValidate = $postVoteModel->validate($voteList, $formProposal);
+        $postVoteModel->set('reponse_choisie', $_POST['voteCast']['reponse_choisie'] ?? null);
+        $voteValidate = isset($_SESSION['userObject'])
+            ? $postVoteModel->validate($voteList, $formProposal)
+            : array(array('errorMessage' => "Vous devez être connecté pour voter."));
 
         if(empty($voteValidate)) {
             $postVoteModel->castVote();
@@ -64,7 +69,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $formProposal->set('is_valid', $_POST['proposalValidate']['is_valid']);
         $formValidate = $proposalValidate->validate();
         if(count($formValidate) > 0) {
-            getErrorMessage('error', $formValidate);
+            getErrorMessage('error', array_column($formValidate, 'errorMessage'));
         } else {
             $proposalValidate->update();
             getErrorMessage('success', "La proposition a été acceptée avec succès !");
@@ -106,7 +111,7 @@ switch($formProposal->getStatus(false)) {
         throw new UnexpectedValueException("Mauvaise pioche !");
 }
 
-use GenCity\Monde\Pays;use GenCity\Proposal\Vote;
+
 
 ?><!DOCTYPE html>
 <html lang="fr">
@@ -361,7 +366,7 @@ require(DEF_LEGACYROOTPATH . 'php/navbar.php'); ?>
         </div>
 
         <div class="span6">
-        <h3><?= $formProposal->question ?></h3>
+        <h3><?= e($formProposal->question) ?></h3>
 
         <?php
 
@@ -391,7 +396,7 @@ require(DEF_LEGACYROOTPATH . 'php/navbar.php'); ?>
                     'reponse_choisie' => $key
                 );
                 $thisColor = $formProposal->getVote()->getColorFromVote(
-                        new \GenCity\Proposal\Vote($voteArray)); ?>
+                        new Vote($voteArray)); ?>
                 <li style="color: <?= $thisColor ?>; border-color: <?= $thisColor ?>;"
                     data-default-color="<?= $thisColor ?>">
                     <label><?= __s($thisResponse) ?></label>

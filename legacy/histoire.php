@@ -23,7 +23,7 @@ $totalRows_liste_fai_cat2 = mysql_num_rows($liste_fai_cat2);
 $maxRows_classer_fait_hist = 10;
 $pageNum_classer_fait_hist = 0;
 if (isset($_GET['pageNum_classer_fait_hist'])) {
-  $pageNum_classer_fait_hist = $_GET['pageNum_classer_fait_hist'];
+  $pageNum_classer_fait_hist = (int) $_GET['pageNum_classer_fait_hist'];
 }
 $startRow_classer_fait_hist = $pageNum_classer_fait_hist * $maxRows_classer_fait_hist;
 
@@ -49,7 +49,7 @@ $classer_fait_hist = mysql_query($query_limit_classer_fait_hist, $maconnexion);
 $row_classer_fait_hist = mysql_fetch_assoc($classer_fait_hist);
 
 if (isset($_GET['totalRows_classer_fait_hist'])) {
-  $totalRows_classer_fait_hist = $_GET['totalRows_classer_fait_hist'];
+  $totalRows_classer_fait_hist = (int) $_GET['totalRows_classer_fait_hist'];
 } else {
   $all_classer_fait_hist = mysql_query($query_classer_fait_hist);
   $totalRows_classer_fait_hist = mysql_num_rows($all_classer_fait_hist);
@@ -86,7 +86,7 @@ $totalRows_info_cat = mysql_num_rows($info_cat);
 $maxRows_pays_arch = 10;
 $pageNum_pays_arch = 0;
 if (isset($_GET['pageNum_pays_arch'])) {
-  $pageNum_pays_arch = $_GET['pageNum_pays_arch'];
+  $pageNum_pays_arch = (int) $_GET['pageNum_pays_arch'];
 }
 $startRow_pays_arch = $pageNum_pays_arch * $maxRows_pays_arch;
 
@@ -98,7 +98,7 @@ $pays_arch = mysql_query($query_limit_pays_arch, $maconnexion);
 $row_pays_arch = mysql_fetch_assoc($pays_arch);
 
 if (isset($_GET['totalRows_pays_arch'])) {
-  $totalRows_pays_arch = $_GET['totalRows_pays_arch'];
+  $totalRows_pays_arch = (int) $_GET['totalRows_pays_arch'];
 } else {
   $all_pays_arch = mysql_query($query_pays_arch);
   $totalRows_pays_arch = mysql_num_rows($all_pays_arch);
@@ -376,7 +376,7 @@ $('#closemodal').click(function() {
                   habitants</strong></p>
                 <p>Devise&nbsp;: <strong>
                   <?php if ($row_pays_arch['ch_pay_devise']) 
-		  { echo $row_pays_arch['ch_pay_devise']; 
+		  { echo e($row_pays_arch['ch_pay_devise']); 
 		  } else {echo 'NA'; 
 		  }?>
                   </strong></p>

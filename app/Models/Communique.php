@@ -28,6 +28,7 @@ use Spatie\Searchable\SearchResult;
  * @property string $ch_com_contenu
  * @property int|null $ch_com_pays_id
  * @property CustomUser $user
+ * @property Pays|null $pays
  *
  * @method static Builder|Communique newModelQuery()
  * @method static Builder|Communique newQuery()
@@ -99,6 +100,14 @@ class Communique extends Model implements Searchable
     public function user(): BelongsTo
     {
         return $this->belongsTo(CustomUser::class, 'ch_com_user_id');
+    }
+
+    /**
+     * @return BelongsTo
+     */
+    public function pays(): BelongsTo
+    {
+        return $this->belongsTo(Pays::class, 'ch_com_pays_id');
     }
 
     /**

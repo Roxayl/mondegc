@@ -23,18 +23,26 @@ $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.
 appendQueryString($editFormAction);
 
 if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "InfoUser")) {
+  if (! $row_user_prov) {
+      abort(403);
+  }
+  $prov_login  = $row_user_prov['ch_use_prov_login'];
+  $prov_paysID = $row_user_prov['ch_use_prov_paysID'];
+  $prov_statut = $row_user_prov['ch_use_prov_statut'];
+  $now = date('Y-m-d H:i:s');
+
   $salt = config('legacy.salt');
   $password = md5($_POST['ch-use_password'].$salt);
   $insertSQL = sprintf("INSERT INTO users (ch_use_date, ch_use_acces, ch_use_last_log, ch_use_login, ch_use_password, ch_use_mail, ch_use_paysID, ch_use_statut, ch_use_lien_imgpersonnage, ch_use_predicat_dirigeant, ch_use_titre_dirigeant, ch_use_nom_dirigeant, ch_use_prenom_dirigeant, ch_use_biographie_dirigeant)
     VALUES (%s, %s, %s, %s, %s, %s, %s, %s, NULL, NULL, NULL, NULL, NULL, NULL)",
-       escape_sql($_POST['ch_use_date'], "date"),
-       escape_sql($_POST['ch_use_acces'], "int"),
-       escape_sql($_POST['ch_use_last_log'], "date"),
-       escape_sql($_POST['ch_use_login'], "text"),
+       escape_sql($now, "date"),
+       escape_sql(1, "int"),
+       escape_sql($now, "date"),
+       escape_sql($prov_login, "text"),
        escape_sql($password, "text"),
        escape_sql($_POST['ch_use_mail'], "text"),
-       escape_sql($_POST['ch_use_paysID'], "int"),
-       escape_sql($_POST['ch_use_statut'], "int"));
+       escape_sql($prov_paysID, "int"),
+       escape_sql($prov_statut, "int"));
 
   
   $Result1 = mysql_query($insertSQL, $maconnexion);
@@ -45,14 +53,14 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "InfoUser")) {
   $insert_users_pays = sprintf(
       'INSERT INTO users_pays(ID_pays, ID_user, permissions) ' .
              'VALUES(%s, %s, %s)',
-      escape_sql($_POST['ch_use_paysID'], 'int'),
+      escape_sql($prov_paysID, 'int'),
       escape_sql($last_user_id, 'int'),
       10
   );
   mysql_query($insert_users_pays);
 
   // On ajoute une entrée dans la table 'personnages' s'il n'y avait pas encore de perso.
-  $thisPays = new \GenCity\Monde\Pays($_POST['ch_use_paysID']);
+  $thisPays = new \GenCity\Monde\Pays($prov_paysID);
   $thisPersonnage = \GenCity\Monde\Personnage::constructFromEntity($thisPays);
   if(is_null($thisPersonnage)) {
       // Ajouter le personnage
@@ -64,7 +72,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "InfoUser")) {
                           '', '', '',
                           '', '', '')",
             escape_sql('pays', 'text'),
-            escape_sql($_POST['ch_use_paysID'], 'int')
+            escape_sql($prov_paysID, 'int')
       );
       mysql_query($insert_personnage);
   }

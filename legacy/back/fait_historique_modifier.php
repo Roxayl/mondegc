@@ -14,12 +14,18 @@ appendQueryString($editFormAction);
 
 
 if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "ajout_fait_hist")) {
+  $faitHisActuel = mysql_fetch_assoc(mysql_query(sprintf(
+      "SELECT ch_his_paysID FROM histoire WHERE ch_his_id = %s", escape_sql($_POST['ch_his_id'] ?? 0, "int"))));
+  if (! $faitHisActuel) {
+      abort(404);
+  }
+  requirePaysPermission($faitHisActuel['ch_his_paysID']);
+
 if ($_POST['ch_his_periode'] == false) {
 $_POST['ch_his_date_fait2'] = NULL;
 }	
-  $updateSQL = sprintf("UPDATE histoire SET ch_his_label=%s, ch_his_paysID=%s, ch_his_personnage=%s, ch_his_statut=%s, ch_his_date=%s, ch_his_mis_jour=%s, ch_his_nb_update=%s, ch_his_date_fait=%s, ch_his_date_fait2=%s, ch_his_profession=%s, ch_his_nom=%s, ch_his_lien_img1=%s, ch_his_legende_img1=%s, ch_his_description=%s, ch_his_contenu=%s WHERE ch_his_id=%s",
+  $updateSQL = sprintf("UPDATE histoire SET ch_his_label=%s, ch_his_personnage=%s, ch_his_statut=%s, ch_his_date=%s, ch_his_mis_jour=%s, ch_his_nb_update=%s, ch_his_date_fait=%s, ch_his_date_fait2=%s, ch_his_profession=%s, ch_his_nom=%s, ch_his_lien_img1=%s, ch_his_legende_img1=%s, ch_his_description=%s, ch_his_contenu=%s WHERE ch_his_id=%s",
                        escape_sql($_POST['ch_his_label'], "text"),
-                       escape_sql($_POST['ch_his_paysID'], "int"),
                        escape_sql($_POST['ch_his_personnage'], "int"),
                        escape_sql($_POST['ch_his_statut'], "int"),
                        escape_sql($_POST['ch_his_date'], "date"),
@@ -40,7 +46,7 @@ $_POST['ch_his_date_fait2'] = NULL;
 
   getErrorMessage('success', __s($_POST['ch_his_nom']) . " a été modifié avec succès.");
 
-  $updateGoTo = DEF_URI_PATH . "back/page_pays_back.php?paysID=" . (int)$_POST['ch_his_paysID'] . '#faits-historiques';
+  $updateGoTo = DEF_URI_PATH . "back/page_pays_back.php?paysID=" . (int)$faitHisActuel['ch_his_paysID'] . '#faits-historiques';
   appendQueryString($updateGoTo);
   header(sprintf("Location: %s", $updateGoTo));
  exit;

@@ -12,7 +12,7 @@ if (isset($_GET['type_classement_inf'])) {
 $maxRows_liste_temperance = 10;
 $pageNum_liste_temperance = 0;
 if (isset($_GET['pageNum_liste_temperance'])) {
-  $pageNum_liste_temperance = $_GET['pageNum_liste_temperance'];
+  $pageNum_liste_temperance = (int) $_GET['pageNum_liste_temperance'];
 }
 $startRow_liste_temperance = $pageNum_liste_temperance * $maxRows_liste_temperance;
 
@@ -26,7 +26,7 @@ $liste_temperance = mysql_query($query_limit_liste_temperance, $maconnexion);
 $row_liste_temperance = mysql_fetch_assoc($liste_temperance);
 
 if (isset($_GET['totalRows_liste_temperance'])) {
-  $totalRows_liste_temperance = $_GET['totalRows_liste_temperance'];
+  $totalRows_liste_temperance = (int) $_GET['totalRows_liste_temperance'];
 } else {
   $all_liste_temperance = mysql_query($query_liste_temperance);
   $totalRows_liste_temperance = mysql_num_rows($all_liste_temperance);

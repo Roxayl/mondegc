@@ -34,7 +34,7 @@ $listvilles = mysql_query($query_limit_listvilles, $maconnexion);
 $row_listvilles = mysql_fetch_assoc($listvilles);
 
 if (isset($_GET['totalRows_listvilles'])) {
-  $totalRows_listvilles = $_GET['totalRows_listvilles'];
+  $totalRows_listvilles = (int) $_GET['totalRows_listvilles'];
 } else {
   $all_listvilles = mysql_query($query_listvilles);
   $totalRows_listvilles = mysql_num_rows($all_listvilles);

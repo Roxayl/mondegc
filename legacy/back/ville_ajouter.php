@@ -20,13 +20,15 @@ $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.
 appendQueryString($editFormAction);
 
 if((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_ville")) {
+    requirePaysPermission($_POST['ch_vil_paysID'] ?? 0);
+
     $eloquentVille = new Ville();
     $eloquentVille->fill(request()->all($eloquentVille->getFillable()));
     $eloquentVille->ch_vil_coord_X = $_POST['form_coord_X'];
     $eloquentVille->ch_vil_coord_Y = $_POST['form_coord_Y'];
     $eloquentVille->save();
 
-    getErrorMessage('success', $eloquentVille->getName() . " a été ajoutée avec succès.");
+    getErrorMessage('success', e($eloquentVille->getName()) . " a été ajoutée avec succès.");
 
     $insertGoTo = DEF_URI_PATH . "back/page_pays_back.php?paysID=" . (int)$_POST['ch_vil_paysID'] . "#mes-villes";
     appendQueryString($insertGoTo);
@@ -137,12 +139,12 @@ Eventy::action('display.beforeHeadClosingTag')
      ================================================== -->
       <?php if (($_SESSION['statut'] >= 20) AND ($row_User['ch_use_id'] != $_SESSION['user_ID'])) { ?>
       <form class="pull-right" action="membre-modifier_back.php" method="post">
-        <input name="paysID" type="hidden" value="<?php echo $paysID; ?>">
+        <input name="paysID" type="hidden" value="<?= e($paysID) ?>">
         <input name="userID" type="hidden" value="<?= e($row_users['ch_use_id']) ?>">
         <button class="btn btn-danger" type="submit" title="page de gestion du profil"><i class="icon-user-white"></i> Profil du dirigeant</button>
       </form>
       <form class="pull-right" action="page_pays_back.php" method="post">
-        <input name="paysID" type="hidden" value="<?php echo $paysID; ?>">
+        <input name="paysID" type="hidden" value="<?= e($paysID) ?>">
         <input name="userID" type="hidden" value="<?= e($row_users['ch_use_id']) ?>">
         <button class="btn btn-danger" type="submit" title="page de gestion du pays"><i class="icon-pays-small-white"></i> Modifier le pays</button>
       </form>
@@ -157,7 +159,7 @@ Eventy::action('display.beforeHeadClosingTag')
           <button type="button" class="close" data-dismiss="alert">×</button>
           Ce formulaire contient les informations qui seront affich&eacute;e sur la page consacr&eacute;e &agrave; votre ville et plus g&eacute;n&eacute;ralement dans l'ensemble du site. Compl&eacute;tez-le au fur et &agrave; mesure et mettez-le &agrave; jour.</div>
         <!-- Bouton cachés -->
-        <input name="ch_vil_paysID" type="hidden" value="<?php echo $paysID; ?>" >
+        <input name="ch_vil_paysID" type="hidden" value="<?= e($paysID) ?>" >
         <input name="ch_vil_user" type="hidden" value="<?= e($_SESSION['user_ID']) ?>" >
         <input name="ch_vil_label" type="hidden" value="ville">
         <?php 

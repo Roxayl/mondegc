@@ -1,3 +1,4 @@
+@inject('helperService', 'Roxayl\MondeGC\Services\HelperService')
 
 @extends('layouts.legacy')
 
@@ -57,7 +58,7 @@
             @foreach($roleplays as $roleplay)
                 <li style="width: 90%; background-color: #f5f5f5; border-left: 3px solid #727272;">
                     @if($roleplay->banner)
-                        <div style="background-image: url('{{ $roleplay->banner }}');background-size: cover;
+                        <div style="background-image: url('{{ $helperService::cssUrl($roleplay->banner) }}');background-size: cover;
                                     width: 100%; height: 100px;"></div>
                     @endif
                     <a href="{{ route('roleplay.show', $roleplay) }}">

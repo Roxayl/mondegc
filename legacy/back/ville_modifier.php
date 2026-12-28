@@ -2,6 +2,7 @@
 
 use GenCity\Monde\Ville;
 use Roxayl\MondeGC\Models\Ville as EloquentVille;
+use Roxayl\MondeGC\Services\HelperService;
 
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
@@ -19,18 +20,17 @@ if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "ajout_ville")) {
     $eloquentVille = EloquentVille::findOrFail($_POST['ch_vil_ID']);
 
     if(! auth()->check() || ! auth()->user()->can('update', $eloquentVille)) {
-        getErrorMessage('error', "Vous n'avez pas accès à cette partie.");
+        abort(403);
     }
 
-    $eloquentVille->fill(request()->all($eloquentVille->getFillable()));
+    $eloquentVille->fill(request()->all(array_diff($eloquentVille->getFillable(), ['ch_vil_paysID'])));
     $eloquentVille->ch_vil_coord_X = $_POST['form_coord_X'];
     $eloquentVille->ch_vil_coord_Y = $_POST['form_coord_Y'];
     $eloquentVille->save();
 
     getErrorMessage('success', "Ville modifiée avec succès.");
 
-  $updateGoTo = DEF_URI_PATH . "back/ville_modifier.php";
-  appendQueryString($updateGoTo);
+  $updateGoTo = DEF_URI_PATH . 'back/ville_modifier.php?ville-ID=' . (int)$eloquentVille->ch_vil_ID;
   header(sprintf("Location: %s", $updateGoTo));
   exit;
 }
@@ -42,7 +42,12 @@ $ville = mysql_query($query_ville, $maconnexion);
 $row_ville = mysql_fetch_assoc($ville);
 $totalRows_ville = mysql_num_rows($ville);
 
+if(! $row_ville) {
+    abort(404);
+}
+
 $paysID = $row_ville['ch_vil_paysID'];
+requirePaysPermission($paysID);
 
 $thisVille = new Ville($_REQUEST['ville-ID']);
 
@@ -50,7 +55,7 @@ $thisVille = new Ville($_REQUEST['ville-ID']);
 $maxRows_infrastructure = 15;
 $pageNum_infrastructure = 0;
 if (isset($_GET['pageNum_infrastructure'])) {
-  $pageNum_infrastructure = $_GET['pageNum_infrastructure'];
+  $pageNum_infrastructure = (int) $_GET['pageNum_infrastructure'];
 }
 $startRow_infrastructure = $pageNum_infrastructure * $maxRows_infrastructure;
 
@@ -62,7 +67,7 @@ $infrastructure = mysql_query($query_limit_infrastructure, $maconnexion);
 $row_infrastructure = mysql_fetch_assoc($infrastructure);
 
 if (isset($_GET['totalRows_infrastructure'])) {
-  $totalRows_infrastructure = $_GET['totalRows_infrastructure'];
+  $totalRows_infrastructure = (int) $_GET['totalRows_infrastructure'];
 } else {
   $all_infrastructure = mysql_query($query_infrastructure);
   $totalRows_infrastructure = mysql_num_rows($all_infrastructure);
@@ -89,7 +94,7 @@ $queryString_infrastructure = sprintf("&totalRows_infrastructure=%d%s", $totalRo
 $maxRows_monument = 15;
 $pageNum_monument = 0;
 if (isset($_GET['pageNum_monument'])) {
-  $pageNum_monument = $_GET['pageNum_monument'];
+  $pageNum_monument = (int) $_GET['pageNum_monument'];
 }
 $startRow_monument = $pageNum_monument * $maxRows_monument;
 
@@ -101,7 +106,7 @@ $row_monument = mysql_fetch_assoc($monument);
 
 
 if (isset($_GET['totalRows_monument'])) {
-  $totalRows_monument = $_GET['totalRows_monument'];
+  $totalRows_monument = (int) $_GET['totalRows_monument'];
 } else {
   $all_monument = mysql_query($query_monument);
   $totalRows_monument = mysql_num_rows($all_monument);
@@ -132,7 +137,7 @@ $User = mysql_query($query_User, $maconnexion);
 $row_User = mysql_fetch_assoc($User);
 $totalRows_User = mysql_num_rows($User);
 
-$_SESSION['last_work'] = "ville_modifier.php";
+$_SESSION['last_work'] = 'ville_modifier.php?ville-ID=' . (int)$row_ville['ch_vil_ID'];
 
 //Liste des joueurs pour choisir maire
 
@@ -219,28 +224,28 @@ Eventy::action('display.beforeHeadClosingTag')
     <section id="myCarousel" class="carousel slide">
       <div class="carousel-inner vertical-align-center">
         <?php if ($row_ville['ch_vil_lien_img1']) { ?>
-        <div class="item active" style="background-image:url(<?php echo e($row_ville['ch_vil_lien_img1']); ?>)">
+        <div class="item active" style="background-image:url(<?php echo e(HelperService::cssUrl($row_ville['ch_vil_lien_img1'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_ville['ch_vil_legende_img1']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_ville['ch_vil_lien_img2']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_ville['ch_vil_lien_img2']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_ville['ch_vil_lien_img2'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_ville['ch_vil_legende_img2']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_ville['ch_vil_lien_img3']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_ville['ch_vil_lien_img3']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_ville['ch_vil_lien_img3'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_ville['ch_vil_legende_img3']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_ville['ch_vil_lien_img4']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_ville['ch_vil_lien_img4']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_ville['ch_vil_lien_img4'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_ville['ch_vil_legende_img4']); ?></p>
           </div>

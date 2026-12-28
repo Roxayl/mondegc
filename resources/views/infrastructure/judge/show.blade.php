@@ -22,13 +22,13 @@
                 <div class="external-link-icon"
                       style="background-image:url('https://www.generation-city.com/forum/new/favicon.png');">
                 </div>
-                <a href="{{ $infrastructure->ch_inf_lien_forum }}">Forum</a>
+                <a href="{{ $helperService::safeUrl($infrastructure->ch_inf_lien_forum) }}">Forum</a>
                 @if(!empty($infrastructure->lien_wiki))
                     &#183;
                     <div class="external-link-icon"
                           style="background-image:url('https://roxayl.fr/kaleera/images/h4FQp.png');">
                     </div>
-                    <a href="{{ $infrastructure->lien_wiki }}">Wiki GC</a>
+                    <a href="{{ $helperService::safeUrl($infrastructure->lien_wiki) }}">Wiki GC</a>
                 @endif
             </p>
         </div>
@@ -41,7 +41,7 @@
                 </small>
                 <br>
                 <em>
-                    {!! $infrastructure->infrastructureOfficielle->ch_inf_off_desc !!}
+                    {!! $helperService::purifyHtml($infrastructure->infrastructureOfficielle->ch_inf_off_desc) !!}
                 </em>
                 <br>
                 {!! $helperService::renderLegacyElement('temperance/resources_small', [

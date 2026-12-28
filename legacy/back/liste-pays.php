@@ -36,7 +36,7 @@ $ListPays = mysql_query($query_limit_ListPays, $maconnexion);
 $row_ListPays = mysql_fetch_assoc($ListPays);
 
 if (isset($_GET['totalRows_ListPays'])) {
-  $totalRows_ListPays = $_GET['totalRows_ListPays'];
+  $totalRows_ListPays = (int) $_GET['totalRows_ListPays'];
 } else {
   $all_ListPays = mysql_query($query_ListPays);
   $totalRows_ListPays = mysql_num_rows($all_ListPays);

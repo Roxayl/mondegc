@@ -1,5 +1,7 @@
 <?php
 
+use Roxayl\MondeGC\Services\HelperService;
+
 header('Content-Type: text/html; charset=utf-8');
 
 
@@ -68,35 +70,35 @@ $thisPays = new \GenCity\Monde\Pays($row_monument['ch_pat_paysID']);
     <section id="Carousel-monument" class="carousel slide">
       <div class="carousel-inner">
         <?php if ($row_monument['ch_pat_lien_img1']) { ?>
-        <div class="item active" style="background-image: url(<?= e($row_monument['ch_pat_lien_img1']) ?>)">
+        <div class="item active" style="background-image: url(<?= e(HelperService::cssUrl($row_monument['ch_pat_lien_img1'])) ?>)">
           <div class="carousel-caption">
             <p><?= e($row_monument['ch_pat_legende_img1']) ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img2']) { ?>
-        <div class="item" style="background-image: url(<?= e($row_monument['ch_pat_lien_img2']) ?>)">
+        <div class="item" style="background-image: url(<?= e(HelperService::cssUrl($row_monument['ch_pat_lien_img2'])) ?>)">
           <div class="carousel-caption">
             <p><?= e($row_monument['ch_pat_legende_img2']) ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img3']) { ?>
-        <div class="item" style="background-image: url(<?= e($row_monument['ch_pat_lien_img3']) ?>)">
+        <div class="item" style="background-image: url(<?= e(HelperService::cssUrl($row_monument['ch_pat_lien_img3'])) ?>)">
           <div class="carousel-caption">
             <p><?= e($row_monument['ch_pat_legende_img3']) ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img4']) { ?>
-        <div class="item" style="background-image: url(<?= e($row_monument['ch_pat_lien_img4']) ?>)">
+        <div class="item" style="background-image: url(<?= e(HelperService::cssUrl($row_monument['ch_pat_lien_img4'])) ?>)">
           <div class="carousel-caption">
             <p><?= e($row_monument['ch_pat_legende_img4']) ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img5']) { ?>
-        <div class="item" style="background-image: url(<?= e($row_monument['ch_pat_lien_img5']) ?>)">
+        <div class="item" style="background-image: url(<?= e(HelperService::cssUrl($row_monument['ch_pat_lien_img5'])) ?>)">
           <div class="carousel-caption">
             <p><?= e($row_monument['ch_pat_legende_img5']) ?></p>
           </div>

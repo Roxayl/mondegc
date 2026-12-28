@@ -155,8 +155,8 @@
                     'type' => 'infra',
                     'overlay_image' => $infrastructure
                         ->infrastructureOfficielle->ch_inf_off_icone,
-                    'overlay_text' => $infrastructure
-                        ->infrastructureOfficielle->ch_inf_off_nom,
+                    'overlay_text' => e($infrastructure
+                        ->infrastructureOfficielle->ch_inf_off_nom),
                     'image' => $infrastructure->ch_inf_lien_image,
                     'nom' => $infrastructure->nom_infra,
                     'description' => $infrastructure->wellDescription(),

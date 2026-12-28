@@ -20,7 +20,7 @@
         }
         @if($roleplay->banner)
         .jumbotron {
-            background-image: url('{{ $roleplay->banner }}');
+            background-image: url('{!! $helperService::cssUrl($roleplay->banner) !!}');
             background-position: 0 -240px;
             background-attachment: fixed;
             height: 360px;

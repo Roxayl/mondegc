@@ -196,7 +196,7 @@ class Ville extends Model implements Searchable, Infrastructurable, Resourceable
         $context = null;
         if (! is_null($this->pays)) {
             $context = 'Ville du pays <a href="page-pays.php?ch_pay_id='
-                . $this->ch_vil_paysID . '">' . $this->pays->ch_pay_nom . '</a>';
+                . $this->ch_vil_paysID . '">' . e($this->pays->ch_pay_nom) . '</a>';
         }
 
         return new SearchResult(

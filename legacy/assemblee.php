@@ -148,7 +148,7 @@ Eventy::action('display.beforeHeadClosingTag')
             <p>L'Assemblée générale de l'Organisation des Cités gécéennes (OCGC) est un organe de délibération et de prise de décisions composé de tous les pays officiellement reconnus par la communauté internationale. Son siège se trouve au même endroit que celui de l'OCGC, à Lutèce, la capitale de la
             <?php if($paysRFGC): ?>
                 <a href="page-pays.php?ch_pay_id=<?= $paysRFGC->ch_pay_id ?>">
-                  <img class="img-menu-drapeau" src="<?= $paysRFGC->ch_pay_lien_imgdrapeau ?>">&nbsp;RFGC</a>.
+                  <img class="img-menu-drapeau" src="<?= e($paysRFGC->ch_pay_lien_imgdrapeau) ?>">&nbsp;RFGC</a>.
             <?php else: ?>
                 RFGC.
             <?php endif; ?>

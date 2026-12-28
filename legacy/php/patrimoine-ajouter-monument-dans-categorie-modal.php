@@ -43,7 +43,7 @@ if (isset($_GET['mon_cat_ID'])) {
   $colname_classer_mon = $_GET['mon_cat_ID'];
 }
 
-$query_liste_mon_cat = sprintf("SELECT ch_pat_id, ch_pat_nom FROM patrimoine WHERE ch_pat_id NOT IN (SELECT ch_disp_mon_id FROM dispatch_mon_cat WHERE ch_disp_cat_id = %s)  ORDER BY ch_pat_mis_jour DESC", escape_sql($colname_classer_mon, ""));
+$query_liste_mon_cat = sprintf("SELECT ch_pat_id, ch_pat_nom FROM patrimoine WHERE ch_pat_id NOT IN (SELECT ch_disp_mon_id FROM dispatch_mon_cat WHERE ch_disp_cat_id = %s)  ORDER BY ch_pat_mis_jour DESC", escape_sql($colname_classer_mon, "int"));
 $liste_mon_cat = mysql_query($query_liste_mon_cat, $maconnexion);
 $row_liste_mon_cat = mysql_fetch_assoc($liste_mon_cat);
 $totalRows_liste_mon_cat = mysql_num_rows($liste_mon_cat);

@@ -1,6 +1,8 @@
 <?php
 
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Illuminate\Support\Facades\Gate;
+use Roxayl\MondeGC\Models\Communique;
+use Roxayl\MondeGC\Models\Organisation;
  
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
@@ -86,11 +88,9 @@ elseif($cat == "institut") {
 }
 
 elseif($cat == "organisation") {
-    $organisation = \Roxayl\MondeGC\Models\Organisation::query()->findOrFail($_REQUEST['com_element_id']);
+    $organisation = Organisation::query()->findOrFail($_REQUEST['com_element_id']);
 
-    if(!auth()->user()->can('administrate', $organisation)) {
-        throw new AccessDeniedHttpException("Permissions insuffisantes.");
-    }
+    Gate::authorize('administrate', $organisation);
 
     $ch_com_categorie = $cat;
     $ch_com_element_id = (int)$_REQUEST['com_element_id'];
@@ -119,40 +119,31 @@ appendQueryString($editFormAction);
 /*** Traitement données POST ***/
 if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_communique")) {
 
-    if($_POST['ch_com_categorie'] == "organisation") {
-        $organisation = \Roxayl\MondeGC\Models\Organisation::query()->findOrFail($_REQUEST['com_element_id']);
-        if(!auth()->check() || !auth()->user()->can('administrate', $organisation)) {
-            throw new AccessDeniedHttpException("Vous ne pouvez pas ajouter de communiqué.");
-        }
-        $insertGoTo = route('organisation.showslug',
-            $organisation->showRouteParameter());
-    }
+    $eloquentCommunique = new Communique([
+        'ch_com_statut' => (int)($_POST['ch_com_statut'] ?? Communique::STATUS_DRAFT),
+        'ch_com_categorie' => $_POST['ch_com_categorie'] ?? null,
+        'ch_com_element_id' => (int)($_POST['ch_com_element_id'] ?? 0),
+        'ch_com_titre' => $_POST['ch_com_titre'] ?? null,
+        'ch_com_contenu' => $_POST['ch_com_contenu'] ?? '',
+        'ch_com_pays_id' => ($_POST['ch_com_categorie'] ?? null) === 'pays' ? (int)$_POST['ch_com_element_id'] : 0,
+    ]);
 
-    $insertSQL = sprintf("INSERT INTO communiques (ch_com_label, ch_com_statut, ch_com_categorie, ch_com_element_id, ch_com_user_id, ch_com_date, ch_com_date_mis_jour, ch_com_titre, ch_com_contenu, ch_com_pays_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-                       escape_sql($_POST['ch_com_label'], "text"),
-                       escape_sql($_POST['ch_com_statut'], "int"),
-                       escape_sql($_POST['ch_com_categorie'], "text"),
-                       escape_sql($_POST['ch_com_element_id'], "int"),
-                       escape_sql($_SESSION['userObject']->get('ch_use_id'), "int"),
-                       escape_sql($_POST['ch_com_date'], "date"),
-                       escape_sql($_POST['ch_com_date_mis_jour'], "date"),
-                       escape_sql($_POST['ch_com_titre'], "text"),
-                       escape_sql($_POST['ch_com_contenu'], "text"),
-                       escape_sql($_POST['ch_com_pays_id'], 'int'));
-  
-    $Result1 = mysql_query($insertSQL, $maconnexion);
+    Gate::authorize('create', $eloquentCommunique);
 
-    $last_insert_id = mysql_insert_id();
+    $eloquentCommunique->ch_com_label = 'communique';
+    $eloquentCommunique->user()->associate(auth()->user());
+    $eloquentCommunique->save();
+
     $banner_text = "Votre communiqué a été ajouté avec succès !<br />";
     $banner_text .= '<a href="' . DEF_URI_PATH . 'page-communique.php?com_id='
-                 . $last_insert_id . '">Accéder à votre communiqué</a>';
+                 . $eloquentCommunique->ch_com_ID . '">Accéder à votre communiqué</a>';
     getErrorMessage('success', $banner_text);
 
     if($_POST['ch_com_categorie'] == "pays") {
         $insertGoTo = 'page_pays_back.php?paysID=' . (int)$_POST['ch_com_element_id'];
     }
     elseif($_POST['ch_com_categorie'] == "ville") {
-        $insertGoTo = 'ville_modifier.php';
+        $insertGoTo = 'ville_modifier.php?ville-ID=' . (int)$_POST['ch_com_element_id'];
     }
     elseif(($_POST['ch_com_categorie'] == "institut") AND ($_POST['ch_com_element_id'] == 1)) {
         $insertGoTo = 'institut_OCGC.php';
@@ -173,7 +164,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "ajout_communique"))
         $insertGoTo = 'institut_sport.php';
     }
     elseif($_POST['ch_com_categorie'] == "organisation") {
-        $insertGoTo = route('organisation.showslug', $organisation->showRouteParameter());
+        $insertGoTo = route('organisation.showslug', $eloquentCommunique->publisher()->showRouteParameter());
     }
     else {
         $insertGoTo = DEF_URI_PATH;
@@ -306,10 +297,10 @@ Eventy::action('display.beforeHeadClosingTag')
       <?php 
 				  $now= date("Y-m-d G:i:s");?>
       <input name="ch_com_label" type="hidden" value="communique">
-      <input name="ch_com_pays_id" type="hidden" value="<?php echo $pays_id ?>">
-      <input name="ch_com_categorie" type="hidden" value="<?php echo $cat ?>">
-      <input name="ch_com_element_id" type="hidden" value="<?php echo $colname_elementid ?>">
-      <input name="ch_com_user_id" type="hidden" value="<?php echo $colname_user ?>">
+      <input name="ch_com_pays_id" type="hidden" value="<?= e($pays_id) ?>">
+      <input name="ch_com_categorie" type="hidden" value="<?= e($cat) ?>">
+      <input name="ch_com_element_id" type="hidden" value="<?= e($colname_elementid) ?>">
+      <input name="ch_com_user_id" type="hidden" value="<?= e($colname_user) ?>">
       <input name="ch_com_date" type="hidden" value="<?php echo $now; ?>">
       <input name="ch_com_date_mis_jour" type="hidden" value="<?php echo $now; ?>">
       <!-- Statut -->

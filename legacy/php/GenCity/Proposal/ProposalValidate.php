@@ -18,7 +18,7 @@ class ProposalValidate {
     public function checkPermission() {
 
         if(isset($_SESSION['userObject'])
-             && $_SESSION['userObject']->getUserPermission('OCGC')) {
+             && $_SESSION['userObject']->minStatus('OCGC')) {
             return true;
         }
         return false;
@@ -41,10 +41,6 @@ class ProposalValidate {
     }
 
     private function runQuery($is_valid_value) {
-
-        if(count($this->validate()) > 0) {
-            throw new \UnexpectedValueException("Validation échouée.");
-        }
 
         $query = sprintf('
             UPDATE ocgc_proposals SET is_valid = %s WHERE id = %s',
@@ -82,6 +78,10 @@ class ProposalValidate {
     }
 
     public function update() {
+
+        if(count($this->validate()) > 0) {
+            throw new \UnexpectedValueException("Validation échouée.");
+        }
 
         (int)$this->proposal->get('is_valid') === 2 ? $this->accept() : $this->reject();
 
