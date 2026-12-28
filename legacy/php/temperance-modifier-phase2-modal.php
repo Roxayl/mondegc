@@ -46,7 +46,7 @@ if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "phase-temperance"))
       <?php $now= date("Y-m-d G:i:s");?>
       <input name="ch_temp_statut" type="hidden" value="2">
       <input name="ch_temp_mis_jour" type="hidden" value="<?php echo $now; ?>">
-      <input name="ch_temp_id" type="hidden" value="<?php echo $colname_temperance; ?>">
+      <input name="ch_temp_id" type="hidden" value="<?php echo e($colname_temperance) ?>">
     </p>
   </div>
   <div class="modal-footer">

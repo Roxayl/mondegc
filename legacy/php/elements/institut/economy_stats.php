@@ -156,7 +156,7 @@ use Illuminate\Support\Str;
                 datasets: [{
                     data: <?= json_encode($data['graph_ressources']); ?>,
                     backgroundColor: colorArray,
-                    label: "<?= $cat ?>"
+                    label: "<?= e($cat) ?>"
                 }],
 
                 // These labels appear in the legend and in the tooltips when hovering different arcs

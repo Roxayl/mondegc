@@ -35,7 +35,7 @@ foreach($userVotes as $thisVote):
                 <label><input type="checkbox" value="<?= $key ?>" name="voteCast[reponse_choisie]"
                       <?= ($key === (int)$thisVote->get('reponse_choisie')
                            && $thisVote->get('reponse_choisie') !== null ? 'checked selected' : '') ?>>
-                    <?= $thisResponse ?></label>
+                    <?= e($thisResponse) ?></label>
             </li>
         <?php endforeach; ?>
         </ul>

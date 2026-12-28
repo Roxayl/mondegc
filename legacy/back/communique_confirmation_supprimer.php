@@ -1,5 +1,7 @@
 <?php
-        
+
+use Roxayl\MondeGC\Services\HelperService;
+
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
 
@@ -44,7 +46,7 @@ $totalRows_ch_communique_confimation_suppression = mysql_num_rows($ch_communique
 <style>
 <?php if (($row_ch_communique_confimation_suppression['ch_com_categorie'] == "pays") || ($row_ch_communique_confimation_suppression['ch_com_categorie'] == "ville") AND ($_SESSION['fond_ecran']) ) {
 ?> .jumbotron {
- background-image: url("<?php echo e($_SESSION['fond_ecran']) ?>");
+ background-image: url("<?php echo HelperService::cssUrl($_SESSION['fond_ecran']) ?>");
 }
 <?php
 } elseif ($row_ch_communique_confimation_suppression['ch_com_categorie'] == "institut") { ?> 

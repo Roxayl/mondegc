@@ -44,7 +44,7 @@ $totalRows_institut = mysql_num_rows($institut);
 $maxRows_liste_mon_cat = 10;
 $pageNum_liste_mon_cat = 0;
 if (isset($_GET['pageNum_liste_mon_cat'])) {
-  $pageNum_liste_mon_cat = $_GET['pageNum_liste_mon_cat'];
+  $pageNum_liste_mon_cat = (int) $_GET['pageNum_liste_mon_cat'];
 }
 $startRow_liste_mon_cat = $pageNum_liste_mon_cat * $maxRows_liste_mon_cat;
 
@@ -55,7 +55,7 @@ $liste_mon_cat = mysql_query($query_limit_liste_mon_cat, $maconnexion);
 $row_liste_mon_cat = mysql_fetch_assoc($liste_mon_cat);
 
 if (isset($_GET['totalRows_liste_mon_cat'])) {
-  $totalRows_liste_mon_cat = $_GET['totalRows_liste_mon_cat'];
+  $totalRows_liste_mon_cat = (int) $_GET['totalRows_liste_mon_cat'];
 } else {
   $all_liste_mon_cat = mysql_query($query_liste_mon_cat);
   $totalRows_liste_mon_cat = mysql_num_rows($all_liste_mon_cat);
@@ -90,7 +90,7 @@ $totalRows_liste_mon_cat2 = mysql_num_rows($liste_mon_cat2);
 $maxRows_classer_mon = 10;
 $pageNum_classer_mon = 0;
 if (isset($_GET['pageNum_classer_mon'])) {
-  $pageNum_classer_mon = $_GET['pageNum_classer_mon'];
+  $pageNum_classer_mon = (int) $_GET['pageNum_classer_mon'];
 }
 $startRow_classer_mon = $pageNum_classer_mon * $maxRows_classer_mon;
 
@@ -115,7 +115,7 @@ $classer_mon = mysql_query($query_limit_classer_mon, $maconnexion);
 $row_classer_mon = mysql_fetch_assoc($classer_mon);
 
 if (isset($_GET['totalRows_classer_mon'])) {
-  $totalRows_classer_mon = $_GET['totalRows_classer_mon'];
+  $totalRows_classer_mon = (int) $_GET['totalRows_classer_mon'];
 } else {
   $all_classer_mon = mysql_query($query_classer_mon);
   $totalRows_classer_mon = mysql_num_rows($all_classer_mon);
@@ -506,7 +506,7 @@ $totalRows_liste_mon_cat3 = mysql_num_rows($liste_mon_cat3);
   <p>&nbsp;</p>
   <!-- Boutons Ajouter monument dans la catégorie -->
   <?php if (($colname_classer_mon != NULL) AND ($colname_classer_mon != "") AND ($row_liste_mon_restants['nb_mon_restants'])) { // affiche bouton ajouter si une categorie est choisie ?>
-  <a class="btn btn-primary btn-margin-left" href="../php/patrimoine-ajouter-monument-dans-categorie-modal.php?mon_cat_ID=<?php echo $colname_classer_mon; ?>" data-toggle="modal" data-target="#Modal-Monument" title="Ajouter un monument dans cette cat&eacute;gorie">Ajouter un monument dans cette cat&eacute;gorie</a>
+  <a class="btn btn-primary btn-margin-left" href="../php/patrimoine-ajouter-monument-dans-categorie-modal.php?mon_cat_ID=<?php echo e($colname_classer_mon) ?>" data-toggle="modal" data-target="#Modal-Monument" title="Ajouter un monument dans cette cat&eacute;gorie">Ajouter un monument dans cette cat&eacute;gorie</a>
   <?php } else { ?>
   <a class="btn btn-primary btn-margin-left disabled" title="Choisissez une cat&eacute;gorie avant d'ajouter un monument">Ajouter un monument dans cette cat&eacute;gorie</a>
   <?php }?>

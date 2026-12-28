@@ -2,6 +2,7 @@
 
 use Roxayl\MondeGC\Models\Pays as EloquentPays;
 use GenCity\Monde\Pays;
+use Roxayl\MondeGC\Services\HelperService;
 use YlsIdeas\FeatureFlags\Facades\Features;
 
 //deconnexion
@@ -111,7 +112,7 @@ if ((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "InfoHeader")) {
 $maxRows_mesvilles = 8;
 $pageNum_mesvilles = 0;
 if (isset($_GET['pageNum_mesvilles'])) {
-  $pageNum_mesvilles = $_GET['pageNum_mesvilles'];
+  $pageNum_mesvilles = (int) $_GET['pageNum_mesvilles'];
 }
 $startRow_mesvilles = $pageNum_mesvilles * $maxRows_mesvilles;
 
@@ -122,7 +123,7 @@ $mesvilles = mysql_query($query_limit_mesvilles, $maconnexion);
 $row_mesvilles = mysql_fetch_assoc($mesvilles);
 
 if (isset($_GET['totalRows_mesvilles'])) {
-  $totalRows_mesvilles = $_GET['totalRows_mesvilles'];
+  $totalRows_mesvilles = (int) $_GET['totalRows_mesvilles'];
 } else {
   $all_mesvilles = mysql_query($query_mesvilles);
   $totalRows_mesvilles = mysql_num_rows($all_mesvilles);
@@ -149,7 +150,7 @@ $queryString_mesvilles = sprintf("&totalRows_mesvilles=%d%s", $totalRows_mesvill
 $maxRows_autres_villes = 15;
 $pageNum_autres_villes = 0;
 if (isset($_GET['pageNum_autres_villes'])) {
-  $pageNum_autres_villes = $_GET['pageNum_autres_villes'];
+  $pageNum_autres_villes = (int) $_GET['pageNum_autres_villes'];
 }
 $startRow_autres_villes = $pageNum_autres_villes * $maxRows_autres_villes;
 
@@ -160,7 +161,7 @@ $autres_villes = mysql_query($query_limit_autres_villes, $maconnexion);
 $row_autres_villes = mysql_fetch_assoc($autres_villes);
 
 if (isset($_GET['totalRows_autres_villes'])) {
-  $totalRows_autres_villes = $_GET['totalRows_autres_villes'];
+  $totalRows_autres_villes = (int) $_GET['totalRows_autres_villes'];
 } else {
   $all_autres_villes = mysql_query($query_autres_villes);
   $totalRows_autres_villes = mysql_num_rows($all_autres_villes);
@@ -191,7 +192,7 @@ $userID = $row_User['ch_use_id'];
 $maxRows_communiquesPays = 10;
 $pageNum_communiquesPays = 0;
 if (isset($_GET['pageNum_communiquesPays'])) {
-  $pageNum_communiquesPays = $_GET['pageNum_communiquesPays'];
+  $pageNum_communiquesPays = (int) $_GET['pageNum_communiquesPays'];
 }
 $startRow_communiquesPays = $pageNum_communiquesPays * $maxRows_communiquesPays;
 
@@ -202,7 +203,7 @@ $communiquesPays = mysql_query($query_limit_communiquesPays, $maconnexion);
 $row_communiquesPays = mysql_fetch_assoc($communiquesPays);
 
 if (isset($_GET['totalRows_communiquesPays'])) {
-  $totalRows_communiquesPays = $_GET['totalRows_communiquesPays'];
+  $totalRows_communiquesPays = (int) $_GET['totalRows_communiquesPays'];
 } else {
   $all_communiquesPays = mysql_query($query_communiquesPays);
   $totalRows_communiquesPays = mysql_num_rows($all_communiquesPays);
@@ -231,7 +232,7 @@ $queryString_communiquesPays = sprintf("&totalRows_communiquesPays=%d%s", $total
 $maxRows_fait_hist = 8;
 $pageNum_fait_hist = 0;
 if (isset($_GET['pageNum_fait_hist'])) {
-  $pageNum_fait_hist = $_GET['pageNum_fait_hist'];
+  $pageNum_fait_hist = (int) $_GET['pageNum_fait_hist'];
 }
 $startRow_fait_hist = $pageNum_fait_hist * $maxRows_fait_hist;
 
@@ -242,7 +243,7 @@ $fait_hist = mysql_query($query_limit_fait_hist, $maconnexion);
 $row_fait_hist = mysql_fetch_assoc($fait_hist);
 
 if (isset($_GET['totalRows_fait_hist'])) {
-  $totalRows_fait_hist = $_GET['totalRows_fait_hist'];
+  $totalRows_fait_hist = (int) $_GET['totalRows_fait_hist'];
 } else {
   $all_fait_hist = mysql_query($query_fait_hist);
   $totalRows_fait_hist = mysql_num_rows($all_fait_hist);
@@ -305,7 +306,7 @@ if(!empty($paysPersonnages)) {
 <link rel="apple-touch-icon-precomposed" href="../assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
- background-image: url(<?= e($row_InfoGenerale['ch_pay_lien_imgheader'])
+ background-image: url(<?= HelperService::cssUrl($row_InfoGenerale['ch_pay_lien_imgheader'])
 ?>);
 	background-position: center;
 }
@@ -1030,7 +1031,7 @@ Eventy::action('display.beforeHeadClosingTag')
         ================================================== -->
       <div class="pull-right-cta cta-title">
         <form action="<?= DEF_URI_PATH ?>Carte-modifier.php" method="post">
-          <input name="paysID" type="hidden" value="<?php echo $colname_paysID; ?>">
+          <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
           <button class="btn btn-primary btn-cta" type="submit"
                   title="lien vers les outils de dessin">
               <i class="icon-pencil icon-white"></i>
@@ -1163,11 +1164,11 @@ require(DEF_LEGACYROOTPATH . 'php/communiques-back.php'); ?>
                     <?php } // Show if not last page ?>
                 </p>
                 <form action="<?= DEF_URI_PATH ?>back/fait_historique_ajouter.php" method="post" class="form-button-inline">
-                  <input name="paysID" type="hidden" value="<?php echo $colname_paysID;?>">
+                  <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
                   <button class="btn btn-primary btn-margin-left" type="submit">Ajouter un fait historique</button>
                 </form>
                 <form action="<?= DEF_URI_PATH ?>back/personnage_historique_ajouter.php" method="post" class="form-button-inline">
-                  <input name="paysID" type="hidden" value="<?php echo $colname_paysID;?>">
+                  <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
                   <button class="btn btn-primary btn-margin-left" type="submit">Ajouter un personnage historique</button>
                 </form></td>
             </tr>
@@ -1175,11 +1176,11 @@ require(DEF_LEGACYROOTPATH . 'php/communiques-back.php'); ?>
         </table>
         <?php } else { ?>
         <form action="<?= DEF_URI_PATH ?>back/fait_historique_ajouter.php" method="post" class="form-button-inline">
-          <input name="paysID" type="hidden" value="<?php echo $colname_paysID; ?>">
+          <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
           <button class="btn btn-primary btn-margin-left" type="submit">Ajouter un fait historique</button>
         </form>
         <form action="<?= DEF_URI_PATH ?>back/personnage_historique_ajouter.php" method="post" class="form-button-inline">
-          <input name="paysID" type="hidden" value="<?php echo $colname_paysID;?>">
+          <input name="paysID" type="hidden" value="<?php echo e($colname_paysID) ?>">
           <button class="btn btn-primary btn-margin-left" type="submit">Ajouter un personnage historique</button>
         </form>
         <?php } ?>

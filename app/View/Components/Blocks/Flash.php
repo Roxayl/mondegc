@@ -48,7 +48,7 @@ class Flash extends BaseComponent
         if ($errors->any()) {
             $output .= '<div class="alert alert-danger"><ul>';
             foreach ($errors->all() as $error) {
-                $output .= sprintf('<li>%s</li>', $error);
+                $output .= sprintf('<li>%s</li>', e($error));
             }
             $output .= '</ul></div>';
         }

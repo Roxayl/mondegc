@@ -33,7 +33,7 @@ if (isset($_GET['type_classement_inf'])) {
 $maxRows_liste_temperance = 2;
 $pageNum_liste_temperance = 0;
 if (isset($_GET['pageNum_liste_temperance'])) {
-  $pageNum_liste_temperance = $_GET['pageNum_liste_temperance'];
+  $pageNum_liste_temperance = (int) $_GET['pageNum_liste_temperance'];
 }
 $startRow_liste_temperance = $pageNum_liste_temperance * $maxRows_liste_temperance;
 
@@ -47,7 +47,7 @@ $liste_temperance = mysql_query($query_limit_liste_temperance, $maconnexion);
 $row_liste_temperance = mysql_fetch_assoc($liste_temperance);
 
 if (isset($_GET['totalRows_liste_temperance'])) {
-  $totalRows_liste_temperance = $_GET['totalRows_liste_temperance'];
+  $totalRows_liste_temperance = (int) $_GET['totalRows_liste_temperance'];
 } else {
   $all_liste_temperance = mysql_query($query_liste_temperance);
   $totalRows_liste_temperance = mysql_num_rows($all_liste_temperance);
@@ -87,7 +87,7 @@ if (isset($_GET['type_classement_inf'])) {
 $maxRows_liste_infra_officielles = 10;
 $pageNum_liste_infra_officielles = 0;
 if (isset($_GET['pageNum_liste_infra_officielles'])) {
-  $pageNum_liste_infra_officielles = $_GET['pageNum_liste_infra_officielles'];
+  $pageNum_liste_infra_officielles = (int) $_GET['pageNum_liste_infra_officielles'];
 }
 $startRow_liste_infra_officielles = $pageNum_liste_infra_officielles * $maxRows_liste_infra_officielles;
 
@@ -98,7 +98,7 @@ $liste_infra_officielles = mysql_query($query_limit_liste_infra_officielles, $ma
 $row_liste_infra_officielles = mysql_fetch_assoc($liste_infra_officielles);
 
 if (isset($_GET['totalRows_liste_infra_officielles'])) {
-  $totalRows_liste_infra_officielles = $_GET['totalRows_liste_infra_officielles'];
+  $totalRows_liste_infra_officielles = (int) $_GET['totalRows_liste_infra_officielles'];
 } else {
   $all_liste_infra_officielles = mysql_query($query_liste_infra_officielles);
   $totalRows_liste_infra_officielles = mysql_num_rows($all_liste_infra_officielles);
@@ -460,7 +460,7 @@ require(DEF_LEGACYROOTPATH . 'php/communiques-back.php'); ?>
                 <h4><?= e($row_liste_infra_officielles['ch_inf_off_nom']) ?></h4>
 
                 <?php if($thisInfraOff->hasGroup()): ?>
-                <p><strong><?= $thisInfraOff->getGroup()->get('nom_groupe') ?></strong></p>
+                <p><strong><?= e($thisInfraOff->getGroup()->get('nom_groupe')) ?></strong></p>
                 <?php else: ?>
                 <p><i style="color: red;">Pas de groupe d'infrastructure. Cette infrastructure n'apparaît pas dans la page d'ajout d'infrastructure.</i></p>
                 <?php endif; ?>

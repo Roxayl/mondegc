@@ -143,7 +143,7 @@ Eventy::action('display.beforeHeadClosingTag')
         <button class="btn btn-danger" type="submit" title="page de gestion du profil"><i class="icon-user-white"></i> Profil du dirigeant</button>
       </form>
       <form class="pull-right" action="<?= DEF_URI_PATH ?>back/page_pays_back.php" method="get">
-        <input name="paysID" type="hidden" value="<?php echo $paysID; ?>">
+        <input name="paysID" type="hidden" value="<?= e($paysID) ?>">
         <button class="btn btn-danger" type="submit" title="page de gestion du pays"><i class="icon-pays-small-white"></i> Modifier le pays</button>
       </form>
       <form class="pull-right" action="<?= DEF_URI_PATH ?>back/ville_modifier.php" method="get">
@@ -158,8 +158,8 @@ Eventy::action('display.beforeHeadClosingTag')
           <button type="button" class="close" data-dismiss="alert">×</button>
           Ce formulaire contient les informations qui seront affich&eacute;e sur la page consacr&eacute;e aux quêtes.</div>
         <!-- Bouton cachés -->
-        <input name="ch_pat_paysID" type="hidden" value="<?php echo $paysID; ?>" >
-        <input name="ch_pat_villeID" type="hidden" value="<?php echo $ville_ID; ?>">
+        <input name="ch_pat_paysID" type="hidden" value="<?= e($paysID) ?>" >
+        <input name="ch_pat_villeID" type="hidden" value="<?= e($ville_ID) ?>">
         <input name="ch_pat_label" type="hidden" value="monument">
         <input name="form_coord_X" type="hidden" value="0">
         <input name="form_coord_Y" type="hidden" value="0">

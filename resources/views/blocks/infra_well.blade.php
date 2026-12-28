@@ -1,3 +1,4 @@
+@inject('helperService', 'Roxayl\MondeGC\Services\HelperService')
 
 <div class="infra-well infra-type-{{$data['type']}} ?>">
 
@@ -11,7 +12,7 @@
     </div>
     @endif
 
-    <div class="infra-image" style="background-image: url('{{$data['image']}}');"></div>
+    <div class="infra-image" style="background-image: url('{{ $helperService::cssUrl($data['image']) }}');"></div>
 
     <div class="infra-text">
 

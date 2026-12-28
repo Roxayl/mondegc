@@ -1,5 +1,7 @@
 <?php
 
+use Roxayl\MondeGC\Services\HelperService;
+
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
 
@@ -40,7 +42,7 @@ $currentPage = $_SERVER["PHP_SELF"];
 <link rel="apple-touch-icon-precomposed" href="../assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
-	background-image: url('<?= e($row_Pays['ch_pay_lien_imgheader']) ?>');
+	background-image: url('<?= HelperService::cssUrl($row_Pays['ch_pay_lien_imgheader']) ?>');
 	background-position:center;
 }
 </style>

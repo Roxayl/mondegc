@@ -7,7 +7,7 @@
 $maxRows_LastCommuniquePays = 3;
 $pageNum_LastCommuniquePays = 0;
 if (isset($_GET['pageNum_LastCommuniquePays'])) {
-  $pageNum_LastCommuniquePays = $_GET['pageNum_LastCommuniquePays'];
+  $pageNum_LastCommuniquePays = (int) $_GET['pageNum_LastCommuniquePays'];
 }
 $startRow_LastCommuniquePays = $pageNum_LastCommuniquePays * $maxRows_LastCommuniquePays;
 
@@ -53,7 +53,7 @@ $totalPages_LastCommuniqueVilles = ceil($totalRows_LastCommuniqueVilles/$maxRows
 $maxRows_LastCommuniqueReaction = 3;
 $pageNum_LastCommuniqueReaction = 0;
 if (isset($_GET['pageNum_LastCommuniqueReaction'])) {
-  $pageNum_LastCommuniqueReaction = $_GET['pageNum_LastCommuniqueReaction'];
+  $pageNum_LastCommuniqueReaction = (int) $_GET['pageNum_LastCommuniqueReaction'];
 }
 $startRow_LastCommuniqueReaction = $pageNum_LastCommuniqueReaction * $maxRows_LastCommuniqueReaction;
 
@@ -64,7 +64,7 @@ $LastCommuniqueReaction = mysql_query($query_limit_LastCommuniqueReaction, $maco
 $row_LastCommuniqueReaction = mysql_fetch_assoc($LastCommuniqueReaction);
 
 if (isset($_GET['totalRows_LastCommuniqueReaction'])) {
-  $totalRows_LastCommuniqueReaction = $_GET['totalRows_LastCommuniqueReaction'];
+  $totalRows_LastCommuniqueReaction = (int) $_GET['totalRows_LastCommuniqueReaction'];
 } else {
   $all_LastCommuniqueReaction = mysql_query($query_LastCommuniqueReaction);
   $totalRows_LastCommuniqueReaction = mysql_num_rows($all_LastCommuniqueReaction);

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Gate;
+use Roxayl\MondeGC\Services\HelperService;
 use YlsIdeas\FeatureFlags\Facades\Features;
 
 //Connexion et deconnexion
@@ -107,7 +108,7 @@ $alliance = $eloquentPays->alliance();
 <link rel="apple-touch-icon-precomposed" href="assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
- background-image: url(<?= e($row_Pays['ch_pay_lien_imgheader'])
+ background-image: url(<?= HelperService::cssUrl($row_Pays['ch_pay_lien_imgheader'])
 ?>);
 	background-position: center;
 }
@@ -350,7 +351,7 @@ Eventy::action('display.beforeHeadClosingTag')
           <div class="span12">
             <div class="well">
             <?php if(!empty($row_Pays['ch_pay_lien_forum'])): ?>
-                <a href="<?= __s($row_Pays['ch_pay_lien_forum']) ?>" style="display: inline-block;">
+                <a href="<?= e(HelperService::safeUrl($row_Pays['ch_pay_lien_forum'])) ?>" style="display: inline-block;">
                   <span class="external-link-icon"
                         style="background-image:url('https://www.generation-city.com/forum/new/favicon.png');"></span>
                   Page sur le forum</a>
@@ -359,7 +360,7 @@ Eventy::action('display.beforeHeadClosingTag')
              &#183;
             <?php endif; ?>
             <?php if(!empty($row_Pays['lien_wiki'])): ?>
-                <a href="<?= __s($row_Pays['lien_wiki']) ?>" style="display: inline-block;">
+                <a href="<?= e(HelperService::safeUrl($row_Pays['lien_wiki'])) ?>" style="display: inline-block;">
                   <span class="external-link-icon"
                         style="background-image:url('https://roxayl.fr/kaleera/images/h4FQp.png');"></span>
                   Article Wiki GC</a>
@@ -779,7 +780,7 @@ $totalRows_liste_fai_cat3 = mysql_num_rows($liste_fai_cat3);
                   'id' => $infrastructure->ch_inf_id,
                   'type' => 'infra',
                   'overlay_image' => $infrastructure->infrastructureOfficielle->ch_inf_off_icone,
-                  'overlay_text' => $infrastructure->infrastructureOfficielle->ch_inf_off_nom,
+                  'overlay_text' => e($infrastructure->infrastructureOfficielle->ch_inf_off_nom),
                   'image' => $infrastructure->ch_inf_lien_image,
                   'nom' => $infrastructure->nom_infra,
                   'description' => $infrastructure->wellDescription(),
@@ -891,9 +892,9 @@ $totalRows_liste_fai_cat3 = mysql_num_rows($liste_fai_cat3);
             $overlay_text = null;
             if($row_liste_mon_cat3) {
                 $overlay_text = '
-                <a href="#" rel="clickover" title="' . $row_liste_mon_cat3['ch_mon_cat_nom'] . '"
-                   data-placement="top" data-content="' . $row_liste_mon_cat3['ch_mon_cat_desc'] . '">' .
-                            $row_liste_mon_cat3['ch_mon_cat_nom'] . '
+                <a href="#" rel="clickover" title="' . e($row_liste_mon_cat3['ch_mon_cat_nom']) . '"
+                   data-placement="top" data-content="' . e($row_liste_mon_cat3['ch_mon_cat_desc']) . '">' .
+                            e($row_liste_mon_cat3['ch_mon_cat_nom']) . '
                 </a>';
             }
 

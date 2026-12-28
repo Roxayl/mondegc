@@ -47,7 +47,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_edit"))
             escape_sql($permissions, 'int'),
             escape_sql($user_pays_ID, 'int')
         ));
-        getErrorMessage('success', "{$thisUser->ch_use_login} a été défini comme " .
+        getErrorMessage('success', e($thisUser->ch_use_login) . " a été défini comme " .
                         Pays::getPermissionName($permissions) . ' !');
     }
 
@@ -63,8 +63,8 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_edit"))
 <form action="<?= e($editFormAction) ?>" name="pays_leader_edit" method="POST" class="form-horizontal" id="ajout-mon_categorie">
   <div class="modal-header">
     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-    <h3 id="myModalLabel">Gérer l'accès de <?= $thisUser->ch_use_login ?></h3>
-        <h4><?= $thisPays->ch_pay_nom ?></h4>
+    <h3 id="myModalLabel">Gérer l'accès de <?= e($thisUser->ch_use_login) ?></h3>
+        <h4><?= e($thisPays->ch_pay_nom) ?></h4>
   </div>
   <div class="modal-body">
       <input name="user_pays_id" type="hidden" value="<?php echo $user_pays_ID; ?>">

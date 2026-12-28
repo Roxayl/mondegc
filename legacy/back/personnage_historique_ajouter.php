@@ -126,7 +126,7 @@ Eventy::action('display.beforeHeadClosingTag')
         <button class="btn btn-danger" type="submit" title="page de gestion du profil"><i class="icon-user-white"></i> Profil du dirigeant</button>
       </form>
       <form class="pull-right" action="<?= DEF_URI_PATH ?>back/page_pays_back.php" method="post">
-        <input name="paysID" type="hidden" value="<?php echo $paysID; ?>">
+        <input name="paysID" type="hidden" value="<?= e($paysID) ?>">
         <button class="btn btn-danger" type="submit" title="page de gestion du pays"><i class="icon-pays-small-white"></i> Modifier le pays</button>
       </form>
       <?php }?>
@@ -143,7 +143,7 @@ Eventy::action('display.beforeHeadClosingTag')
           <button type="button" class="close" data-dismiss="alert">×</button>
           Ce formulaire contient les informations qui seront affich&eacute;es sur la page consacr&eacute;e &agrave; un personnage historique. Les personnages historiques construisent l'histoire de votre pays. Veillez &agrave; ce qu'elle soit coh&eacute;rente avec les pays qui vous entourent. La gestion de l'histoire du Monde GC est confi&eacute;e au <a href="../histoire.php" title="lien vers la page consacr&eacute;e au Comité">Comité d'Histoire</a>.</div>
         <!-- Bouton cachés -->
-        <input name="ch_his_paysID" type="hidden" value="<?php echo $paysID; ?>" >
+        <input name="ch_his_paysID" type="hidden" value="<?= e($paysID) ?>" >
         <input name="ch_his_label" type="hidden" value="fait_histo">
         <input name="ch_his_personnage" type="hidden" value="2">
         <?php 

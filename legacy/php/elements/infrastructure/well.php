@@ -1,4 +1,7 @@
 <?php
+
+use Roxayl\MondeGC\Services\HelperService;
+
 if(!isset($data['type']))
     $data['type'] = 'infra';
 switch($data['type']) {
@@ -22,7 +25,7 @@ switch($data['type']) {
         <?= isset($data['overlay_text']) ? $data['overlay_text'] : '' ?>
     </div>
     <?php endif; ?>
-    <div class="infra-image" style="background-image: url('<?= $data['image'] ?>');"></div>
+    <div class="infra-image" style="background-image: url('<?= e(HelperService::cssUrl($data['image'])) ?>');"></div>
     <div class="infra-text">
         <a href="<?= e($url) ?>" <?php if ($data['type']=='infra') { ?> data-toggle="modal" data-target="#Modal-Monument<?php } else { ?><?php }?> "><h4><?= e($data['nom']) ?></h4></a>
         <p><?= !isset($data['unescape_description']) || !$data['unescape_description'] ?

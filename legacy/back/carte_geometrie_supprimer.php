@@ -14,17 +14,21 @@ if(!isset($_SESSION['userObject'])) {
     exit();
 }
 
+if($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    abort(405);
+}
+
 // Vérifier permissions
-$geometry = Geometry::query()->findOrFail($_GET['ch_geo_id']);
+$geometry = Geometry::query()->findOrFail($_POST['ch_geo_id'] ?? 0);
 if( !auth()->user()->hasMinPermission('ocgc') &&
     !auth()->user()->ownsPays($geometry->pays) )
 {
     throw new AccessDeniedHttpException();
 }
 
-if ((isset($_GET['ch_geo_id'])) && ($_GET['ch_geo_id'] != "")) {
+if ((isset($_POST['ch_geo_id'])) && ($_POST['ch_geo_id'] != "")) {
   $deleteSQL = sprintf("DELETE FROM geometries WHERE ch_geo_id=%s",
-                       escape_sql($_GET['ch_geo_id'], "int"));
+                       escape_sql($_POST['ch_geo_id'], "int"));
 
   
   $Result1 = mysql_query($deleteSQL, $maconnexion);
@@ -32,7 +36,7 @@ if ((isset($_GET['ch_geo_id'])) && ($_GET['ch_geo_id'] != "")) {
   getErrorMessage('success', "La zone a été supprimée.");
 //recherche des mesures des zones de la carte pour calcul ressources
 
-$query_geometries = sprintf("SELECT SUM(ch_geo_mesure) as mesure, ch_geo_type FROM geometries WHERE ch_geo_pay_id = %s AND ch_geo_type != 'maritime' AND ch_geo_type != 'region' GROUP BY ch_geo_type ORDER BY ch_geo_geometries", escape_sql($_GET['ch_geo_pay_id'], "int"));
+$query_geometries = sprintf("SELECT SUM(ch_geo_mesure) as mesure, ch_geo_type FROM geometries WHERE ch_geo_pay_id = %s AND ch_geo_type != 'maritime' AND ch_geo_type != 'region' GROUP BY ch_geo_type ORDER BY ch_geo_geometries", escape_sql($geometry->ch_geo_pay_id, "int"));
 $geometries = mysql_query($query_geometries, $maconnexion);
 $row_geometries = mysql_fetch_assoc($geometries);
 
@@ -65,7 +69,7 @@ $updateSQL = sprintf("UPDATE pays SET ch_pay_budget_carte=%s, ch_pay_industrie_c
                        escape_sql($tot_education, "int"),
                        escape_sql($tot_population, "int"),
                        escape_sql($tot_emploi, "int"),
-					   escape_sql($_GET['ch_geo_pay_id'], "int"));
+					   escape_sql($geometry->ch_geo_pay_id, "int"));
 
   event(new MapUpdated($geometry->pays));
   
@@ -74,9 +78,8 @@ $updateSQL = sprintf("UPDATE pays SET ch_pay_budget_carte=%s, ch_pay_industrie_c
   if(isset($_GET['is_back'])) {
       $deleteGoTo = DEF_URI_PATH . "back/institut_geographie.php";
   } else {
-      $deleteGoTo = DEF_URI_PATH . "Carte-modifier.php?paysID=" . (int)$_GET['ch_geo_pay_id'];
+      $deleteGoTo = DEF_URI_PATH . "Carte-modifier.php?paysID=" . (int)$geometry->ch_geo_pay_id;
   }
-  appendQueryString($deleteGoTo);
   header(sprintf("Location: %s", $deleteGoTo));
   exit;
 }

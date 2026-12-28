@@ -92,7 +92,7 @@ if (isset($uploadconfirm)) {
 
   getErrorMessage('success', "L'avatar a été modifié avec succès !");
 
-  getErrorMessage('success', "Lien img : {$link}");
+  getErrorMessage('success', "Lien img : " . e($link));
 }
 ?>
       

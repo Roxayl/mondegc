@@ -1,5 +1,7 @@
 <?php
 
+use Roxayl\MondeGC\Services\HelperService;
+
 //deconnexion
 require(DEF_LEGACYROOTPATH . 'php/logout.php');
 
@@ -47,7 +49,7 @@ if ((isset($_POST['communique-ID'])) && ($_POST['communique-ID'] != "")) {
 <link rel="apple-touch-icon-precomposed" href="../assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
-	background-image: url("<?php echo e($_SESSION['fond_ecran']) ?>");
+	background-image: url("<?php echo HelperService::cssUrl($_SESSION['fond_ecran']) ?>");
 }
 </style>
 

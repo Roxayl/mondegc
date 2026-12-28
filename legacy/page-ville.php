@@ -1,6 +1,7 @@
 <?php
 
 use Roxayl\MondeGC\Models\Infrastructure as EloquentInfrastructure;
+use Roxayl\MondeGC\Services\HelperService;
 
 //Connexion et deconnexion
 include('php/log.php');
@@ -74,7 +75,7 @@ if(isset($row_infoVille['ch_vil_ID'])) {
 $maxRows_infrastructure = 8;
 $pageNum_infrastructure = 0;
 if (isset($_GET['pageNum_infrastructure'])) {
-  $pageNum_infrastructure = $_GET['pageNum_infrastructure'];
+  $pageNum_infrastructure = (int) $_GET['pageNum_infrastructure'];
 }
 $startRow_infrastructure = $pageNum_infrastructure * $maxRows_infrastructure;
 
@@ -89,7 +90,7 @@ $infrastructure = mysql_query($query_infrastructure, $maconnexion);
 $row_infrastructure = mysql_fetch_assoc($infrastructure);
 
 if (isset($_GET['totalRows_infrastructure'])) {
-  $totalRows_infrastructure = $_GET['totalRows_infrastructure'];
+  $totalRows_infrastructure = (int) $_GET['totalRows_infrastructure'];
 } else {
   $all_infrastructure = mysql_query($query_infrastructure);
   $totalRows_infrastructure = mysql_num_rows($all_infrastructure);
@@ -241,35 +242,35 @@ Eventy::action('display.beforeHeadClosingTag')
     <section id="myCarousel" class="carousel slide">
       <div class="carousel-inner">
         <?php if ($row_infoVille['ch_vil_lien_img1']) { ?>
-        <div class="item active" style="background-image: url(<?php echo e($row_infoVille['ch_vil_lien_img1']); ?>)">
+        <div class="item active" style="background-image: url(<?php echo e(HelperService::cssUrl($row_infoVille['ch_vil_lien_img1'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_infoVille['ch_vil_legende_img1']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_infoVille['ch_vil_lien_img2']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_infoVille['ch_vil_lien_img2']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_infoVille['ch_vil_lien_img2'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_infoVille['ch_vil_legende_img2']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_infoVille['ch_vil_lien_img3']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_infoVille['ch_vil_lien_img3']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_infoVille['ch_vil_lien_img3'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_infoVille['ch_vil_legende_img3']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_infoVille['ch_vil_lien_img4']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_infoVille['ch_vil_lien_img4']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_infoVille['ch_vil_lien_img4'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_infoVille['ch_vil_legende_img4']); ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_infoVille['ch_vil_lien_img5']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_infoVille['ch_vil_lien_img5']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_infoVille['ch_vil_lien_img5'])); ?>)">
           <div class="carousel-caption">
             <p><?php echo e($row_infoVille['ch_vil_legende_img5']); ?></p>
           </div>
@@ -568,7 +569,7 @@ echo $population_ville_francais; ?></p><?php } else { ?><?php }?>
                $infraData = array(
                   'id' => $row_infrastructure['ch_inf_id'],
                   'overlay_image' => $row_infrastructure['ch_inf_off_icone'],
-                  'overlay_text' => $row_infrastructure['ch_inf_off_nom'],
+                  'overlay_text' => e($row_infrastructure['ch_inf_off_nom']),
                   'image' => $row_infrastructure['ch_inf_lien_image'],
                   'nom' => $row_infrastructure['nom_infra'],
                   'description' => $row_infrastructure['ch_inf_commentaire']
@@ -653,9 +654,9 @@ echo $population_ville_francais; ?></p><?php } else { ?><?php }?>
             $overlay_text = null;
             if($row_liste_mon_cat3) {
                 $overlay_text = '
-                <a href="#" rel="clickover" title="' . $row_liste_mon_cat3['ch_mon_cat_nom'] . '"
-                   data-placement="top" data-content="' . $row_liste_mon_cat3['ch_mon_cat_desc'] . '">' .
-                            $row_liste_mon_cat3['ch_mon_cat_nom'] . '
+                <a href="#" rel="clickover" title="' . e($row_liste_mon_cat3['ch_mon_cat_nom']) . '"
+                   data-placement="top" data-content="' . e($row_liste_mon_cat3['ch_mon_cat_desc']) . '">' .
+                            e($row_liste_mon_cat3['ch_mon_cat_nom']) . '
                 </a>';
             }
 

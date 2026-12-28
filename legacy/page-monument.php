@@ -1,6 +1,7 @@
 <?php
 
 use Carbon\Carbon;
+use Roxayl\MondeGC\Services\HelperService;
 
 //Connexion et deconnexion
 include('php/log.php');
@@ -190,7 +191,7 @@ if((isset($_POST["MM_update"])) && ($_POST["MM_update"] == "ajouter_actu")) {
 <link rel="apple-touch-icon-precomposed" href="assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
-	background-image: url('<?php echo $background_jumbotron ?>');
+	background-image: url('<?= HelperService::cssUrl($background_jumbotron) ?>');
 }
 </style>
 <!-- Le javascript
@@ -234,25 +235,25 @@ Eventy::action('display.beforeHeadClosingTag')
     <section id="myCarousel" class="carousel slide">
       <div class="carousel-inner">
         <?php if ($row_monument['ch_pat_lien_img1']) { ?>
-        <div class="item active" style="background-position: center; background-repeat: no-repeat; background-size: inherit; height: 460px; background-color: white; margin-top: -3em; background-image: url(<?php echo e($row_monument['ch_pat_lien_img1']); ?>)">
+        <div class="item active" style="background-position: center; background-repeat: no-repeat; background-size: inherit; height: 460px; background-color: white; margin-top: -3em; background-image: url(<?php echo e(HelperService::cssUrl($row_monument['ch_pat_lien_img1'])); ?>)">
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img2']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_monument['ch_pat_lien_img2']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_monument['ch_pat_lien_img2'])); ?>)">
           <div class="carousel-caption">
             <p><?= __s($row_monument['ch_pat_legende_img2']) ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img3']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_monument['ch_pat_lien_img3']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_monument['ch_pat_lien_img3'])); ?>)">
           <div class="carousel-caption">
             <p><?= __s($row_monument['ch_pat_legende_img3']) ?></p>
           </div>
         </div>
         <?php } ?>
         <?php if ($row_monument['ch_pat_lien_img4']) { ?>
-        <div class="item" style="background-image: url(<?php echo e($row_monument['ch_pat_lien_img4']); ?>)">
+        <div class="item" style="background-image: url(<?php echo e(HelperService::cssUrl($row_monument['ch_pat_lien_img4'])); ?>)">
           <div class="carousel-caption">
             <p><?= __s($row_monument['ch_pat_legende_img4']) ?></p>
           </div>
@@ -357,7 +358,7 @@ Eventy::action('display.beforeHeadClosingTag')
         <?php if ($row_monument['listcat']) { ?>
         <ul class="listes">
           <?php do { ?>
-            <li class="row-fluid" style="background-image: url('<?= __s($row_liste_mon_cat3['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid" style="background-image: url('<?= e(HelperService::cssUrl($row_liste_mon_cat3['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie"><img src="<?= __s($row_liste_mon_cat3['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_liste_mon_cat3['ch_mon_cat_nom']) ?>"></div>
               <div class="span7" style="width: 90%; margin-left: 0em;">
                 <p><strong><a href="politique.php?mon_cat_ID=<?= e($row_liste_mon_cat3['ch_mon_cat_ID']) ?>#entreprises"><?= __s($row_liste_mon_cat3['ch_mon_cat_nom']) ?></a></strong> <br><?= __s($row_liste_mon_cat3['ch_mon_cat_desc']) ?> <br>
@@ -397,19 +398,19 @@ Eventy::action('display.beforeHeadClosingTag')
           Cette partie vous permet d'enrichir votre <?php if ($row_monument['ch_pat_statut']==0) { ?>Entreprise<?php } else { ?>Quête<?php }?> avec du contenu additionnel, c'est-à-dire présenter certains aspects à part à travers un RP, une construction ou un projet que vous pouvez mettre en avant ici.<br> Cet ajout sera affiché sur la page d'accueil, et permettra de juges de voir si vous avez atteints de nouveaux objectifs ! <a target="_blank" href="https://www.forum-gc.com/t7224-go-entreprises#292209" class="guide-link">Comment ça marche ? GO!</a></div>
     <div style="background: white; padding-left: 2em; padding-bottom: 1em;">
         <?php if($row_monument['ch_pat_legende_img5']) { ?>
-        <a target="_blank" href="<?= __s($row_monument['ch_pat_legende_img5']) ?>">
+        <a target="_blank" href="<?= e(HelperService::safeUrl($row_monument['ch_pat_legende_img5'])) ?>">
             <div class="external-link-icon"
                  style="background-image:url('http://www.generation-city.com/forum/new/favicon.png');"></div>
             Voir son sujet sur le <bold>Forum de Génération City</bold></a>  •
         <?php } ?>
             <?php if($row_monument['ch_pat_lien_img5']) { ?>
-        <a target="_blank" href="<?= __s($row_monument['ch_pat_lien_img5']) ?>" target="_blank">
+        <a target="_blank" href="<?= e(HelperService::safeUrl($row_monument['ch_pat_lien_img5'])) ?>" target="_blank">
             <div class="external-link-icon"
                  style="background-image:url('https://roxayl.fr/kaleera/images/h4FQp.png');"></div>
             Voir sa présentation complète sur le <bold>Wiki GC</bold></a>  •
         <?php } ?>
             <?php if($row_monument['ch_pat_legende_img1']) { ?>
-        <a target="_blank" href="<?= __s($row_monument['ch_pat_legende_img1']) ?>" target="_blank">
+        <a target="_blank" href="<?= e(HelperService::safeUrl($row_monument['ch_pat_legende_img1'])) ?>" target="_blank">
             <div class="external-link-icon"
                  style="background-image:url('http://squirrel.roxayl.fr/johk/profil/1-avatar-23864e8b7da23c4cd5b4.png');"></div>
             Voir son profil sur <bold>Squirrel</bold></a>
@@ -446,7 +447,7 @@ Eventy::action('display.beforeHeadClosingTag')
       <h2 class="slider__caption">En avant les présentations !</h2>
       <div class="slider__txt">
       <?php do { ?><?php if($row_mon_cat_GO_0['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid listes-blanc" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_0['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid listes-blanc" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_0['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_0['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_0['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_0['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_0['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_0['ch_mon_cat_desc']) ?>
@@ -461,7 +462,7 @@ Eventy::action('display.beforeHeadClosingTag')
       <div class="slider__txt"><?php if($nb_mon_cat_GO_310 == 6) { ?><span style="font-weight: bold; color: #ff4e00;">Tu peux dôter <?= __s($row_monument['ch_pat_nom']) ?> d'une <a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise#Conditions_de_travail">politique sociale</a> reprenant l'une des 6 classes suivantes, numérotées de A à F.<br> Alors, plutôt meilleur ami de tes employés ou au contraire boss tyranique prêt à sacrifier ses troupes pour de l'industrie et du budget ?</span><?php } else { ?>Rien n'est jamais figé dans la vie d'une entreprise,<br> tu peux donc demander à tout moment de changer de classe en matière sociale que ce soit pour améliorer le sort de tes employés... ou pas !<?php }?>
       <?php do { ?>
       <?php if($row_mon_cat_GO_310['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_310['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_310['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_310['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_310['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_310['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_310['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_310['ch_mon_cat_desc']) ?>
@@ -477,7 +478,7 @@ Eventy::action('display.beforeHeadClosingTag')
       <div class="slider__txt"><?php if($nb_mon_cat_GO_320 == 6) { ?><span style="font-weight: bold; color: #ff4e00;"><?= __s($row_monument['ch_pat_nom']) ?> peut se positionner sur le <a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise#Respect_de_l.27environnement">respect à l'environnement</a>, en demandant l'une des 6 classes suivantes numérotées de A pour la première à F pour <italic>L'ennemi juré de la planète</italic>... Mais attention aux équilibres en ressources !</span><?php } else { ?>Tu as déjà choisi une classe environnementale pour <?= __s($row_monument['ch_pat_nom']) ?>,<br> mais rien ne t'empêche de changer à tout moment pour l'une des autres catégories qui s'afiche juste en dessous, en faisant un RP de transition pour demander à changer de catégorie par exemple !<?php }?><br>
       <?php do { ?>
       <?php if($row_mon_cat_GO_320['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_320['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_320['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_320['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_320['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_320['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_320['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_320['ch_mon_cat_desc']) ?>
@@ -492,7 +493,7 @@ Eventy::action('display.beforeHeadClosingTag')
       <h2 class="slider__caption">Les affaires sont les affaires</h2>
       <div class="slider__txt"><?php if($nb_mon_cat_GO_330 !== 6) { ?>Tu t'es déjà fait validé l'état actuel de ton entreprise...<br> mais rien ne t'empêche de demander à changer quand tu voudras commencer un nouveau RP !<?php } else { ?><span style="font-weight: bold; color: #ff4e00;">Pour le moment, <?= __s($row_monument['ch_pat_nom']) ?> n'a pas de <a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise#Situation_financi.C3.A8re">situation financière</a> définie... et si tu demandais à te faire valider d'une des 6 classes suivantes ?<br>N'hésite pas à cliquer sur les titres de chaque classe pour voir quelles entreprises se sont elles déjà jetées à l'eau !</span><?php }?><br>
       <?php do { ?><?php if($row_mon_cat_GO_330['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_330['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_330['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_330['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_330['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_330['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_330['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_330['ch_mon_cat_desc']) ?>
@@ -505,7 +506,7 @@ Eventy::action('display.beforeHeadClosingTag')
       <h2 class="slider__caption">Libérééée, délivrééééeééée</h2>
       <div class="slider__txt"><?php if($nb_mon_cat_GO_340 !== 6) { ?>Tu veux nationaliser ou au contraire privatiser ta compagnie, ou plus simplement changer son organisation ?<br> Rien de plus simple, il suffit de l'annoncer en commentaire juste ci dessous, en demandant la nouvelle classe que tu veux pour <?= __s($row_monument['ch_pat_nom']) ?> !<?php } else { ?><span style="font-weight: bold; color: #ff4e00;">Tu n'as pas encore précisé le <a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise#Niveau_d.27autonomie">niveau d'autonomie</a> de <?= __s($row_monument['ch_pat_nom']) ?>,<br> alors qu'avec tu pourrais tant détailler ton RP national qu'en créer de nouveaux avec d'autres membres !</span><?php }?>
       <?php do { ?><?php if($row_mon_cat_GO_340['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_340['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_340['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_340['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_340['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_340['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_340['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_340['ch_mon_cat_desc']) ?>
@@ -518,7 +519,7 @@ Eventy::action('display.beforeHeadClosingTag')
       <h2 class="slider__caption">À la conquête du Monde GC !</h2>
       <div class="slider__txt">
       <?php do { ?><?php if($row_mon_cat_GO_400['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid listes-blanc" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_400['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid listes-blanc" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_400['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_400['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_400['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_400['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_400['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_400['ch_mon_cat_desc']) ?>
@@ -530,9 +531,9 @@ Eventy::action('display.beforeHeadClosingTag')
     <div class="slider__contents"><i class="slider__image fa fa-diamond"></i>
       <h2 class="slider__caption">L'appel au public</h2>
       <div class="slider__txt"><?php if($nb_cat_ok < 7 ) { ?><span style="font-weight: bold;"><?= __s($row_monument['ch_pat_nom']) ?> n'a validé que <?php echo $nb_cat_ok ?> objectifs pour le moment, mais c'est déjà un excellent début !</span><br><br> Quand ton entreprise se sera encore plus développée, tu pourras organiser un sondage pour mesurer sa <a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise#Notori.C3.A9t.C3.A9">notoriété</a>.<br> Mais pour le moment, cela me semble un peu prématuré pour ne rien te cacher... mais en obtenant quelques autres objectifs présentés dans cette boite à outils, en un rien de temps tu seras fin prêt !<?php } else { ?>
-        <span style="font-weight: bold;">Félicitations, <?= __s($row_monument['ch_pat_nom']) ?> cumule déjà plus de <?php echo $nb_cat_ok ?> objectifs différents !</span><br><br>Si tu te sens prêt, tu peux lancer un sondage sur le <a target="_blank" href="<?= __s($row_monument['ch_pat_legende_img5']) ?>"> topic de <?= __s($row_monument['ch_pat_nom']) ?></a> sur le forum, avec en réponse les 6 classes suivantes :
+        <span style="font-weight: bold;">Félicitations, <?= __s($row_monument['ch_pat_nom']) ?> cumule déjà plus de <?php echo $nb_cat_ok ?> objectifs différents !</span><br><br>Si tu te sens prêt, tu peux lancer un sondage sur le <a target="_blank" href="<?= e(HelperService::safeUrl($row_monument['ch_pat_legende_img5'])) ?>"> topic de <?= __s($row_monument['ch_pat_nom']) ?></a> sur le forum, avec en réponse les 6 classes suivantes :
       <?php do { ?><?php if($row_mon_cat_GO_999['ch_mon_cat_statut'] == 0) { ?>
-            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= __s($row_mon_cat_GO_999['bg_image_url']) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
+            <li class="row-fluid" style="margin-top: 0.5em; background-image: url('<?= e(HelperService::cssUrl($row_mon_cat_GO_999['bg_image_url'])) ?>'); background-attachment: fixed; background-position: center; background-size: 110%;">
               <div class="span1 icone-categorie" style="width: 4%;"><img src="<?= __s($row_mon_cat_GO_999['ch_mon_cat_icon']) ?>" alt="icone <?= __s($row_mon_cat_GO_999['ch_mon_cat_nom']) ?>" style="max-width: 25px; margin-left: -0.7em; margin-top: 0.45em;"></div>
               <div class="span11" style="margin-left: 0em;">
                 <p><strong><a target="_blank" href="politique.php?mon_cat_ID=<?php echo e($row_mon_cat_GO_999['ch_mon_cat_ID']); ?>#entreprises"><?= __s($row_mon_cat_GO_999['ch_mon_cat_nom']) ?></a></strong>, <?= __s($row_mon_cat_GO_999['ch_mon_cat_desc']) ?>
@@ -546,7 +547,7 @@ Eventy::action('display.beforeHeadClosingTag')
   </div>
 </div>
 
-<div style="padding-top: 1em;">Pense bien à déjà faire tes présentations sur le <a target="_blank" href="<?= __s($row_monument['ch_pat_legende_img5']) ?>">sujet de ton entreprise</a> sur le forum,<br> puis de demander ensuite juste en dessous à ce que ton objectif soit validé par le Comité Politique !</div><a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise" class="guide-link">Envie de rentrer dans les détails ? GO!</a>
+<div style="padding-top: 1em;">Pense bien à déjà faire tes présentations sur le <a target="_blank" href="<?= e(HelperService::safeUrl($row_monument['ch_pat_legende_img5'])) ?>">sujet de ton entreprise</a> sur le forum,<br> puis de demander ensuite juste en dessous à ce que ton objectif soit validé par le Comité Politique !</div><a target="_blank" href="http://vasel.yt/wiki/index.php?title=GO/Entreprise" class="guide-link">Envie de rentrer dans les détails ? GO!</a>
     </ul>
                 <div class="clearfix"></div>
             </div>

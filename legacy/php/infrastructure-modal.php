@@ -2,6 +2,7 @@
 
 use Roxayl\MondeGC\Models\Infrastructure;
 use Carbon\Carbon;
+use Roxayl\MondeGC\Services\HelperService;
 
 $editFormAction = DEF_URI_PATH . $mondegc_config['front-controller']['uri'] . '.php';
 appendQueryString($editFormAction);
@@ -68,13 +69,13 @@ $eloquentInfrastructure = Infrastructure::with('infrastructureOfficielle')
         <i class="icon-calendar"></i> Publiée le <?= dateFormat($eloquentInfrastructure->ch_inf_date) ?> &#183;
 
         <?php if(!empty($eloquentInfrastructure->ch_inf_lien_forum)) { ?>
-        <a href="<?= e($eloquentInfrastructure->ch_inf_lien_forum) ?>" target="_blank">
+        <a href="<?= e(HelperService::safeUrl($eloquentInfrastructure->ch_inf_lien_forum)) ?>" target="_blank">
             <div class="external-link-icon"
                  style="background-image:url('http://www.generation-city.com/forum/new/favicon.png');"></div>
             Lien sur le forum</a>
         <?php } ?>
             <?php if(!empty($eloquentInfrastructure->lien_wiki)) { ?> &#183;
-        <a href="<?= e($eloquentInfrastructure->lien_wiki) ?>" target="_blank">
+        <a href="<?= e(HelperService::safeUrl($eloquentInfrastructure->lien_wiki)) ?>" target="_blank">
             <div class="external-link-icon"
                  style="background-image:url('https://roxayl.fr/kaleera/images/h4FQp.png');"></div>
             Lien sur le Wiki GC</a>

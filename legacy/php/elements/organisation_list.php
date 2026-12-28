@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Str;
+use Roxayl\MondeGC\Services\HelperService;
 
 if(isset($data['organisation']))
     /** @var \Roxayl\MondeGC\Models\Organisation $organisation */
@@ -16,7 +17,7 @@ $memberCount = $organisation->members->count();
     <div class="span2">
         <div style="width: 100%; height: 75px; background-size: cover;
                 background-position: center;
-                background-image: url('<?= e($organisation->flag) ?>');"></div>
+                background-image: url('<?= e(HelperService::cssUrl($organisation->flag)) ?>');"></div>
     </div>
 
     <div class="span10">

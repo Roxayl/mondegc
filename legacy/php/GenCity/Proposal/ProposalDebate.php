@@ -55,6 +55,16 @@ class ProposalDebate {
             );
         }
 
+        foreach(array('link_debate', 'link_wiki') as $field) {
+            $link = $this->proposal->get($field);
+            if(!empty($link) && !preg_match('#^https?://#i', $link)) {
+                $return[] = array(
+                    'targetedField' => $field,
+                    'errorMessage' => "Les liens doivent commencer par http:// ou https://."
+                );
+            }
+        }
+
         return $return;
 
     }

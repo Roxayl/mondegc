@@ -1,5 +1,7 @@
 <?php
 
+use Roxayl\MondeGC\Services\HelperService;
+
 // Connexion BDD Pays pour afficher markers des pays
 
 
@@ -54,8 +56,8 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 			    var mapMinZoom = 0;
 			    var mapMaxZoom = 7;
 				var ll, popupClass, popupContentHTML;
-				var x = '<?php echo e($_GET['x']); ?>' ;
-				var y = '<?php echo e($_GET['y']); ?>' ;
+				var x = '<?php echo (float) ($_GET['x'] ?? 0); ?>' ;
+				var y = '<?php echo (float) ($_GET['y'] ?? 0); ?>' ;
 				var urlicon ='carto/images/pin.png';
 		        // avoid pink tiles
 		OpenLayers.IMAGE_RELOAD_ATTEMPTS = 3;
@@ -185,7 +187,7 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 			$typeZone = $row_ZonesTerres['ch_geo_type'];
 			styleZones($typeZone, $fillcolor, $fillOpacity, $strokeWidth, $strokeColor, $strokeOpacity, $Trait);
 			?>
-			var polygonFeature= format.read("<?= e($row_ZonesTerres['ch_geo_wkt']) ?>");
+			var polygonFeature= format.read("<?= HelperService::escapeJs($row_ZonesTerres['ch_geo_wkt']) ?>");
 			polygonFeature.attributes = {
 				couleur : "<?php echo $fillcolor; ?>",
 				epaisseurTrait : "<?php echo $strokeWidth; ?>",
@@ -193,7 +195,7 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 				couleurTrait : "<?php echo $strokeColor; ?>",
 				opaciteTrait : "<?php echo $strokeOpacity; ?>",
 				Trait : "<?php echo $Trait; ?>",
-				name : "<?php echo e($Nomzone); ?>"
+				name : "<?php echo HelperService::escapeJs($Nomzone); ?>"
             }
 		vectorsTerres.addFeatures([polygonFeature]);
 		<?php } while ($row_ZonesTerres = mysql_fetch_assoc($ZonesTerres)); ?>
@@ -264,7 +266,7 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 			styleZones($typeZone, $fillcolor, $fillOpacity, $strokeWidth, $strokeColor, $strokeOpacity, $Trait);
 			ressourcesGeometrie($surface, $typeZone, $budget, $industrie, $commerce, $agriculture, $tourisme, $recherche, $environnement, $education, $label, $population, $emploi);
 			?>
-			var polygonFeature= format.read("<?= e($row_ZonesPays['ch_geo_wkt']) ?>");
+			var polygonFeature= format.read("<?= HelperService::escapeJs($row_ZonesPays['ch_geo_wkt']) ?>");
 			polygonFeature.attributes = {
 				couleur : "<?php echo $fillcolor; ?>",
 				epaisseurTrait : "<?php echo $strokeWidth; ?>",
@@ -272,7 +274,7 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 				couleurTrait : "<?php echo $strokeColor; ?>",
 				opaciteTrait : "<?php echo $strokeOpacity; ?>",
 				Trait : "<?php echo $Trait; ?>",
-				name : "<?php echo e($Nomzone); ?>"
+				name : "<?php echo HelperService::escapeJs($Nomzone); ?>"
             } 
 			
 			  // Ajout calque administration si zone administrative
@@ -322,7 +324,7 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 			ressourcesGeometrie($surface, $typeVoie, $budget, $industrie, $commerce, $agriculture, $tourisme, $recherche, $environnement, $education, $label, $population, $emploi);
 			?>
 			
-			var polygonFeature= format.read("<?= e($row_VoiesPays['ch_geo_wkt']) ?>");
+			var polygonFeature= format.read("<?= HelperService::escapeJs($row_VoiesPays['ch_geo_wkt']) ?>");
 			polygonFeature.attributes = {
 				couleurTrait : "<?php echo $couleurTrait; ?>",
 				epaisseurTrait : "<?php echo $epaisseurTrait; ?>",
@@ -535,13 +537,13 @@ $totalRows_VoiesPays = mysql_num_rows($VoiesPays);
 $emplacement = $row_MarkerPays['ch_pay_emplacement'];
 coordEmplacement($emplacement, $x, $y);
 ?>
-		var x = '<?php echo e($x); ?>' ;
-		var y = '<?php echo e($y); ?>' ;  
-		var urlicon ='<?= e($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>'
+		var x = '<?php echo HelperService::escapeJs($x); ?>' ;
+		var y = '<?php echo HelperService::escapeJs($y); ?>' ;  
+		var urlicon ='<?= HelperService::escapeJs($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>'
                 features.push(new OpenLayers.Feature.Vector(
                     new OpenLayers.Geometry.Point(x,y), features.attributes = {
-                name: "<?php echo e($Nompays); ?>",
-				flag: "<?= e($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>"
+                name: "<?php echo HelperService::escapeJs($Nompays); ?>",
+				flag: "<?= HelperService::escapeJs($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>"
             }));
 		<?php } while ($row_MarkerPays = mysql_fetch_assoc($MarkerPays)); ?>
             return features;
@@ -557,8 +559,8 @@ coordEmplacement($emplacement, $x, $y);
 			<?php do { 
 			$Nomville = $row_MarkerVilles['ch_vil_nom'];
 			?>
-		var x = '<?= e($row_MarkerVilles['ch_vil_coord_X']) ?>' ;
-		var y = '<?= e($row_MarkerVilles['ch_vil_coord_Y']) ?>' ;
+		var x = '<?= HelperService::escapeJs($row_MarkerVilles['ch_vil_coord_X']) ?>' ;
+		var y = '<?= HelperService::escapeJs($row_MarkerVilles['ch_vil_coord_Y']) ?>' ;
 		<?php if ($row_MarkerVilles['ch_vil_capitale'] == 1) {?>
 		var pointercolor = "red";
         <?php } else { ?>
@@ -568,7 +570,7 @@ coordEmplacement($emplacement, $x, $y);
 		tailleVilles($population, $sizeicon); ?>
                 features.push(new OpenLayers.Feature.Vector(
                     new OpenLayers.Geometry.Point(x,y), features.attributes = {
-                name: "<?php echo e($Nomville); ?>",
+                name: "<?php echo HelperService::escapeJs($Nomville); ?>",
 				size : <?php echo $sizeicon; ?>,
 				couleur : pointercolor
             }));
@@ -585,11 +587,11 @@ coordEmplacement($emplacement, $x, $y);
 			<?php do { 
 			$NomMonument = $row_MarkerMonument['ch_pat_nom'];
 			?>
-		var x = '<?= e($row_MarkerMonument['ch_pat_coord_X']) ?>' ;
-		var y = '<?= e($row_MarkerMonument['ch_pat_coord_Y']) ?>' ;
+		var x = '<?= HelperService::escapeJs($row_MarkerMonument['ch_pat_coord_X']) ?>' ;
+		var y = '<?= HelperService::escapeJs($row_MarkerMonument['ch_pat_coord_Y']) ?>' ;
                 features.push(new OpenLayers.Feature.Vector(
                 new OpenLayers.Geometry.Point(x,y), features.attributes = {
-                	name: "Monument\n\n<?php echo e($NomMonument); ?>"
+                	name: "Monument\n\n<?php echo HelperService::escapeJs($NomMonument); ?>"
             		}
 				));
 		<?php } while ($row_MarkerMonument = mysql_fetch_assoc($MarkerMonument)); ?>
@@ -604,7 +606,7 @@ coordEmplacement($emplacement, $x, $y);
             var extent = map.getExtent();
             var features = [];
 			
-		var urlicon ='<?= e($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>'
+		var urlicon ='<?= HelperService::escapeJs($row_MarkerPays['ch_pay_lien_imgdrapeau']) ?>'
                 features.push(new OpenLayers.Feature.Vector(
                     new OpenLayers.Geometry.Point(x,y), features.attributes = {
 				flag: urlicon

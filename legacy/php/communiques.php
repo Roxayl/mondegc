@@ -5,7 +5,7 @@
 $maxRows_communiques = 10;
 $pageNum_communiques = 0;
 if (isset($_GET['pageNum_communiques'])) {
-  $pageNum_communiques = $_GET['pageNum_communiques'];
+  $pageNum_communiques = (int) $_GET['pageNum_communiques'];
 }
 $startRow_communiques = $pageNum_communiques * $maxRows_communiques;
 
@@ -16,7 +16,7 @@ $communiques = mysql_query($query_limit_communiques, $maconnexion);
 $row_communiques = mysql_fetch_assoc($communiques);
 
 if (isset($_GET['totalRows_communiques'])) {
-  $totalRows_communiques = $_GET['totalRows_communiques'];
+  $totalRows_communiques = (int) $_GET['totalRows_communiques'];
 } else {
   $all_communiques = mysql_query($query_communiques);
   $totalRows_communiques = mysql_num_rows($all_communiques);

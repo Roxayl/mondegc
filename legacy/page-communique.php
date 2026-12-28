@@ -1,5 +1,7 @@
 <?php
-        
+
+use Roxayl\MondeGC\Services\HelperService;
+
 //Connexion et deconnexion
 include('php/log.php');
 
@@ -167,7 +169,7 @@ $eloquentCommunique = \Roxayl\MondeGC\Models\Communique::query()->findOrFail($co
 <link rel="apple-touch-icon-precomposed" href="assets/ico/apple-touch-icon-57-precomposed.png">
 <style>
 .jumbotron {
-	background-image: url('<?= e($background_jumbotron) ?>');
+	background-image: url('<?= HelperService::cssUrl($background_jumbotron) ?>');
 }
 </style>
 <!-- BOOTSTRAP -->

@@ -19,7 +19,7 @@
 @section('styles')
 <style>
 .jumbotron {
-    background-image: url('{{$organisation->flag}}');
+    background-image: url('{!! $helperService::cssUrl($organisation->flag) !!}');
 }
 </style>
 @endsection

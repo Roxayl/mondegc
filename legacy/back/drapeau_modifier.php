@@ -99,12 +99,12 @@ $totalRows_drapeau = mysql_num_rows($drapeau);
         <form action="<?= DEF_URI_PATH ?>back/drapeau_modifier.php" method="post" enctype="multipart/form-data">
           <input type="file" name="fileToUpload" id="fileToUpload" data-filename-placement="inside" title="Choisir une nouvelle image">
           <input name="userID" id="userID" type="hidden" value="<?= e($_SESSION['user_ID']) ?>">
-          <input name="paysID" id="paysID" type="hidden" value="<?php echo $colname_pays; ?>">
+          <input name="paysID" id="paysID" type="hidden" value="<?php echo e($colname_pays) ?>">
           <input name="maxwidth" id="maxwidth" type="hidden" value="250">
           <input name="ThumbMaxwidth" id="ThumbMaxwidth" type="hidden" value="100">
           <input name="SmallThumbMaxwidth" id="SmallThumbMaxwidth" type="hidden" value="25">
           <input type="submit" name="submit" value="Envoyer" class="btn btn-primary"/>
-          <a class="btn btn-primary" href="page_pays_back.php?paysID=<?= $colname_pays ?>" title="Retour &agrave; la page de gestion de votre pays">Retour</a>
+          <a class="btn btn-primary" href="page_pays_back.php?paysID=<?= e($colname_pays) ?>" title="Retour &agrave; la page de gestion de votre pays">Retour</a>
         </form>
       </div>
     </section>

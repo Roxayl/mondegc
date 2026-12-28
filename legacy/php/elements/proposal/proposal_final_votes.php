@@ -30,7 +30,7 @@ $absVotes   = $voteList->getAbstentionVotes();
         data-default-color="<?= $thisColor ?>">
         <label>
             <span style="font-size: 24px;">
-                <?= $formProposal->get("reponse_{$result['reponse_choisie']}") ?>
+                <?= e($formProposal->get("reponse_{$result['reponse_choisie']}")) ?>
             </span>
             <span class="pull-right" style="text-transform: none;">
                 <span style="font-size: 24px;"><?= number_format( $result['pct'] * 100,

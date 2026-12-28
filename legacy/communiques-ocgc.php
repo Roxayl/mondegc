@@ -8,7 +8,7 @@ include('php/log.php');
 $maxRows_communiquesPays = 10;
 $pageNum_communiquesPays = 0;
 if (isset($_GET['pageNum_communiquesPays'])) {
-  $pageNum_communiquesPays = $_GET['pageNum_communiquesPays'];
+  $pageNum_communiquesPays = (int) $_GET['pageNum_communiquesPays'];
 }
 $startRow_communiquesPays = $pageNum_communiquesPays * $maxRows_communiquesPays;
 
@@ -19,7 +19,7 @@ $communiquesPays = mysql_query($query_limit_communiquesPays, $maconnexion);
 $row_communiquesPays = mysql_fetch_assoc($communiquesPays);
 
 if (isset($_GET['totalRows_communiquesPays'])) {
-  $totalRows_communiquesPays = $_GET['totalRows_communiquesPays'];
+  $totalRows_communiquesPays = (int) $_GET['totalRows_communiquesPays'];
 } else {
   $all_communiquesPays = mysql_query($query_communiquesPays);
   $totalRows_communiquesPays = mysql_num_rows($all_communiquesPays);

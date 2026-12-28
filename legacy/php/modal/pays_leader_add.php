@@ -33,7 +33,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_add")) 
         $permissions = $_POST['permissions'];
         $thisUser = new User($user_ID);
         $thisPays->addLeader($thisUser, $permissions);
-        getErrorMessage('success', "{$thisUser->ch_use_login} a été ajouté comme "
+        getErrorMessage('success', e($thisUser->ch_use_login) . " a été ajouté comme "
             . Pays::getPermissionName($permissions) . " !");
     }
 
@@ -50,7 +50,7 @@ if ((isset($_POST["MM_insert"])) && ($_POST["MM_insert"] == "pays_leader_add")) 
   <div class="modal-header">
     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
     <h3 id="myModalLabel">Ajouter des droits d'accès à un membre</h3>
-        <h4><?= $thisPays->ch_pay_nom ?></h4>
+        <h4><?= e($thisPays->ch_pay_nom) ?></h4>
   </div>
   <div class="modal-body">
       <label for="form_user_login">Pseudo de l'utilisateur : </label>

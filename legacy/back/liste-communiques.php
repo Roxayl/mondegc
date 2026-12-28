@@ -34,7 +34,7 @@ $listcommuniques = mysql_query($query_limit_listcommuniques, $maconnexion);
 $row_listcommuniques = mysql_fetch_assoc($listcommuniques);
 
 if (isset($_GET['totalRows_listcommuniques'])) {
-  $totalRows_listcommuniques = $_GET['totalRows_listcommuniques'];
+  $totalRows_listcommuniques = (int) $_GET['totalRows_listcommuniques'];
 } else {
   $all_listcommuniques = mysql_query($query_listcommuniques);
   $totalRows_listcommuniques = mysql_num_rows($all_listcommuniques);

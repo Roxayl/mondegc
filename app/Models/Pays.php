@@ -292,7 +292,7 @@ class Pays extends Model implements Searchable, Infrastructurable, Resourceable,
      */
     public function getSearchResult(): SearchResult
     {
-        $context = 'Continent ' . $this->ch_pay_continent
+        $context = 'Continent ' . e($this->ch_pay_continent)
             . ((int) $this->ch_pay_publication === self::STATUS_ARCHIVED ? ' - Pays archivé' : '');
 
         return new SearchResult(

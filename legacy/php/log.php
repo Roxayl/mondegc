@@ -105,7 +105,7 @@ if (isset($_POST['identifiant'])) {
         $authService->loginUsingId($row_LoginRS['ch_use_id']);
 
         getErrorMessage('success',
-            "Bienvenue ".$_SESSION['userObject']->get('ch_use_login').' !');
+            "Bienvenue ".e($_SESSION['userObject']->get('ch_use_login')).' !');
 
         header('Location:'.$mondegc_config['front-controller']['url']);
         die;

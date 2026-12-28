@@ -32,6 +32,7 @@ function escape_sql(mixed $value, string $type = "text", mixed $definedValue = "
             break;
 
         case "double":
+        case "decimal":
             $value = mysql_real_escape_string($value);
             $value = ($value != "") ? doubleval($value) : "NULL";
             break;
@@ -59,6 +60,9 @@ function escape_sql(mixed $value, string $type = "text", mixed $definedValue = "
                 throw new InvalidArgumentException("La position de la clause ORDER BY doit être ASC ou DESC.");
             }
             break;
+
+        default:
+            throw new InvalidArgumentException("Type d'échappement SQL inconnu : '$type'.");
     }
 
     return $value;

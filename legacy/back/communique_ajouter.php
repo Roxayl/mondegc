@@ -306,10 +306,10 @@ Eventy::action('display.beforeHeadClosingTag')
       <?php 
 				  $now= date("Y-m-d G:i:s");?>
       <input name="ch_com_label" type="hidden" value="communique">
-      <input name="ch_com_pays_id" type="hidden" value="<?php echo $pays_id ?>">
-      <input name="ch_com_categorie" type="hidden" value="<?php echo $cat ?>">
-      <input name="ch_com_element_id" type="hidden" value="<?php echo $colname_elementid ?>">
-      <input name="ch_com_user_id" type="hidden" value="<?php echo $colname_user ?>">
+      <input name="ch_com_pays_id" type="hidden" value="<?= e($pays_id) ?>">
+      <input name="ch_com_categorie" type="hidden" value="<?= e($cat) ?>">
+      <input name="ch_com_element_id" type="hidden" value="<?= e($colname_elementid) ?>">
+      <input name="ch_com_user_id" type="hidden" value="<?= e($colname_user) ?>">
       <input name="ch_com_date" type="hidden" value="<?php echo $now; ?>">
       <input name="ch_com_date_mis_jour" type="hidden" value="<?php echo $now; ?>">
       <!-- Statut -->

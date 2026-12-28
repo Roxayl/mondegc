@@ -54,6 +54,49 @@ class HelperService
     }
 
     /**
+     * Échappe un texte destiné à une chaîne de caractères JavaScript dont le contenu est inséré en HTML.
+     *
+     * @param  mixed  $text
+     * @return string
+     */
+    public static function escapeJs(mixed $text): string
+    {
+        return str_replace(["\\", "\r", "\n", "\u{2028}", "\u{2029}"], ['&#92;', ' ', ' ', ' ', ' '], e((string) $text));
+    }
+
+    /**
+     * Donne une URL utilisable dans un lien, ou "#" si son protocole n'est pas autorisé.
+     *
+     * @param  string|null  $url
+     * @return string
+     */
+    public static function safeUrl(?string $url): string
+    {
+        $compact = (string) preg_replace('/[\x00-\x20\x7F]+/', '', (string) $url);
+
+        if (preg_match('/^[a-z][a-z0-9+.\-]*:/i', $compact) && ! preg_match('/^(https?|mailto):/i', $compact)) {
+            return '#';
+        }
+
+        return (string) $url;
+    }
+
+    /**
+     * Donne une URL utilisable dans une déclaration CSS "url(...)".
+     *
+     * @param  string|null  $url
+     * @return string
+     */
+    public static function cssUrl(?string $url): string
+    {
+        return (string) preg_replace_callback(
+            '/[\x00-\x20\x7F"\'()<>\\\\]/',
+            static fn (array $matches): string => rawurlencode($matches[0]),
+            trim((string) $url)
+        );
+    }
+
+    /**
      * Calcule la taille d'un répertoire.
      *
      * @param  string  $directory

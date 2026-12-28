@@ -32,7 +32,7 @@ if (isset($_GET['fai_catID'])) {
   $colname_classer_fait = $_GET['fai_catID'];
 }
 
-$query_liste_fait_cat = sprintf("SELECT ch_his_id, ch_his_nom FROM histoire WHERE ch_his_id NOT IN (SELECT ch_disp_fait_hist_id FROM dispatch_fait_his_cat WHERE ch_disp_fait_hist_cat_id = %s)  ORDER BY ch_his_mis_jour DESC", escape_sql($colname_classer_fait, ""));
+$query_liste_fait_cat = sprintf("SELECT ch_his_id, ch_his_nom FROM histoire WHERE ch_his_id NOT IN (SELECT ch_disp_fait_hist_id FROM dispatch_fait_his_cat WHERE ch_disp_fait_hist_cat_id = %s)  ORDER BY ch_his_mis_jour DESC", escape_sql($colname_classer_fait, "int"));
 $liste_fait_cat = mysql_query($query_liste_fait_cat, $maconnexion);
 $row_liste_fait_cat = mysql_fetch_assoc($liste_fait_cat);
 $totalRows_liste_fait_cat = mysql_num_rows($liste_fait_cat);
